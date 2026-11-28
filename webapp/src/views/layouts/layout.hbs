@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <link rel="icon" type="image/svg+xml" href="/images/appcenar.svg" />
+    <link rel="preload" href="/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+    <header>
+      {{> navbar}}
+    </header>
+    <main class="mx-auto my-6 w-full max-w-7xl flex-1 px-4 sm:px-6 lg:my-8 lg:px-8">
+      {{> alerts}}
+      {{{body}}}
+    </main>
+    <footer>{{> footer}}</footer>
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

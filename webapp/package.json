@@ -1,0 +1,38 @@
+{
+  "name": "appcenar-webapp",
+  "version": "1.0.0",
+  "description": "AppCenar - Aplicación web MVC para gestión de pedidos de deliveries a comercios",
+  "main": "server.js",
+  "scripts": {
+    "start": "npm run css && cross-env NODE_ENV=development node server.js",
+    "qa": "npm run css && cross-env NODE_ENV=qa node server.js",
+    "dev": "cross-env NODE_ENV=development concurrently -k \"nodemon -e js,hbs,json server.js\" \"npm run css:watch\"",
+    "css": "tailwindcss -i src/input.css -o public/css/style.css",
+    "css:watch": "tailwindcss -i src/input.css -o public/css/style.css --watch",
+    "test": "cross-env NODE_ENV=development SESSION_STORE=memory MAIL_MODE=mock node --test",
+    "test:qa": "cross-env NODE_ENV=qa SESSION_STORE=memory MAIL_MODE=mock node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "bcryptjs": "^3.0.2",
+    "connect-mongo": "^5.1.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "express-validator": "^7.2.1",
+    "hbs": "^4.4.0",
+    "mongoose": "^8.14.0",
+    "multer": "^2.0.0",
+    "resend": "^6.41.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.10"
+  }
+}

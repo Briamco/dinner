@@ -1,0 +1,22 @@
+<nav aria-label="Navegación principal" class="border-b border-slate-800 bg-slate-950 text-white">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+    <div class="flex items-center justify-between gap-4">
+      <a href="/" class="inline-flex items-center gap-3 font-extrabold tracking-tight text-white">
+        <img src="/images/appcenar.svg" alt="" width="36" height="36" class="h-9 w-9 rounded-xl" />
+        <span class="text-xl">App<span class="text-amber-400">Cenar</span></span>
+      </a>
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+        class="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-700 px-3 py-1.5 text-sm font-bold text-slate-200 hover:bg-slate-800 lg:hidden"
+      >
+        Menú
+      </button>
+    </div>
+    <ul id="main-navigation" class="hidden flex-col gap-1 lg:flex lg:flex-row lg:flex-wrap lg:items-center">
+      <li><a href="/" class="nav-link" {{#if (isNavActive currentPath "/")}}aria-current="page"{{/if}}>Inicio</a></li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+public/uploads/profiles/*
+public/uploads/commerces/*
+public/uploads/products/*
+public/uploads/commerce-types/*
+!public/uploads/profiles/.gitkeep
+!public/uploads/commerces/.gitkeep
+!public/uploads/products/.gitkeep
+!public/uploads/commerce-types/.gitkeep
+.playwright-mcp/

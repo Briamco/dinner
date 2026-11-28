@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@source "./views";
+@source "./utils/hbsHelpers.js";
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/nunito-variable.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Nunito", "Trebuchet MS", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-slate-50 font-sans text-slate-900 antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-2xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-3xl;
+  }
+
+  .page-heading {
+    @apply mb-6 flex flex-wrap items-center justify-between gap-4;
+  }
+
+  .section-card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6;
+  }
+
+  .kpi-card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-400;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-extrabold text-slate-950 transition hover:bg-amber-400;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 transition hover:bg-slate-100;
+  }
+
+  .button-danger {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-rose-800;
+  }
+
+  .text-link {
+    @apply font-bold text-slate-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-amber-700;
+  }
+
+  .nav-link {
+    @apply inline-flex min-h-10 items-center rounded-xl px-3 py-2 text-sm font-bold text-slate-200 transition hover:bg-slate-800 hover:text-white;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply bg-amber-500 text-slate-950;
+  }
+
+  .form-panel {
+    @apply mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-bold text-slate-700;
+  }
+
+  .field {
+    @apply min-h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950 placeholder:text-slate-400 focus:border-amber-500;
+  }
+
+  .form-actions {
+    @apply flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5;
+  }
+
+  .empty-state {
+    @apply rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center text-sm leading-6 text-slate-600;
+  }
+
+  .table-panel {
+    @apply overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .data-table th {
+    @apply border-b border-slate-200 bg-slate-100 px-4 py-3 text-xs font-extrabold tracking-wide text-slate-700 uppercase;
+  }
+
+  .data-table td {
+    @apply border-b border-slate-200 px-4 py-3 align-middle text-slate-800;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .data-table tbody tr:hover {
+    @apply bg-slate-50;
+  }
+
+  .detail-label {
+    @apply text-xs font-bold tracking-wide text-slate-500 uppercase;
+  }
+
+  .detail-value {
+    @apply mt-1 text-sm font-semibold text-slate-900;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap;
+  }
+
+  .badge-success {
+    @apply bg-emerald-100 text-emerald-900;
+  }
+
+  .badge-muted {
+    @apply bg-slate-200 text-slate-700;
+  }
+
+  .badge-info {
+    @apply bg-sky-100 text-sky-900;
+  }
+
+  .badge-amber {
+    @apply bg-amber-100 text-amber-900;
+  }
+
+  .badge-danger {
+    @apply bg-rose-100 text-rose-900;
+  }
+}
