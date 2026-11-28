@@ -69,3 +69,13 @@ export const mailConfig = {
     process.env.MAIL_FROM?.trim() || "ApiCenar <no-reply@eventia.com.do>",
   mode: (process.env.MAIL_MODE || "").trim().toLowerCase(),
 };
+
+export const defaultAdminConfig = {
+  firstName: process.env.DEFAULT_ADMIN_FIRST_NAME?.trim() || "Admin",
+  lastName: process.env.DEFAULT_ADMIN_LAST_NAME?.trim() || "Principal",
+  cedula: process.env.DEFAULT_ADMIN_CEDULA?.trim() || "000-0000000-0",
+  userName: (process.env.DEFAULT_ADMIN_USERNAME?.trim() || "admin").toLowerCase(),
+  email: (process.env.DEFAULT_ADMIN_EMAIL?.trim() || "admin@eventia.com.do").toLowerCase(),
+  password: process.env.DEFAULT_ADMIN_PASSWORD || "Admin123!",
+  phone: process.env.DEFAULT_ADMIN_PHONE?.trim() || "8090000000",
+};

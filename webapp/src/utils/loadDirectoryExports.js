@@ -19,7 +19,10 @@ export async function loadDirectoryExports(indexUrl) {
     const module = await import(pathToFileURL(path.join(directory, file)).href);
     const entries = Object.entries(module).filter(([name]) => name !== "default");
     if (module.default !== undefined) {
-      entries.push([module.default.name || fallbackName(file), module.default]);
+      entries.push([
+        module.default?.modelName || module.default?.name || fallbackName(file),
+        module.default,
+      ]);
     }
 
     for (const [name, value] of entries) {
