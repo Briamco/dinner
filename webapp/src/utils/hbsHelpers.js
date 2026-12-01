@@ -78,6 +78,8 @@ export function registerHbsHelpers(hbs) {
     return current === target || current.startsWith(`${target}/`);
   });
 
+  hbs.registerHelper("isAuthPath", (currentPath) => String(currentPath || "").startsWith("/auth/"));
+
   hbs.registerHelper("statusBadgeClass", (status) => {
     return BADGE_CLASSES[status] || "badge-muted";
   });

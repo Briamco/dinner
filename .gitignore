@@ -10,3 +10,7 @@ webapp/public/uploads/*/*
 api/public/uploads/*/*
 !webapp/public/uploads/*/.gitkeep
 !api/public/uploads/*/.gitkeep
+*.pdf
+*.txt
+Prompt.md
+*.png
