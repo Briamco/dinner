@@ -1,0 +1,32 @@
+<section class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="form-panel">
+    <div class="mb-6">
+      <h1 class="page-title">Editar ITBIS</h1>
+      <p class="mt-1 text-sm text-slate-600">Actualiza el porcentaje de ITBIS aplicado a los pedidos.</p>
+    </div>
+
+    {{> form_errors}}
+
+    <form method="POST" action="/admin/configuration/edit" class="space-y-5" novalidate>
+      <div>
+        <label for="value" class="field-label">Porcentaje de ITBIS (%)</label>
+        <input
+          id="value"
+          name="value"
+          type="number"
+          step="0.01"
+          min="0"
+          max="100"
+          value="{{old.value}}"
+          required
+          class="field"
+        />
+      </div>
+
+      <div class="form-actions">
+        <a href="/admin/configuration" class="button-secondary">Volver atrás</a>
+        <button type="submit" class="button-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</section>
