@@ -1,0 +1,68 @@
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-heading">
+    <div>
+      <h1 class="page-title">Comercios</h1>
+      <p class="mt-1 text-sm text-slate-600">Listado de comercios afiliados, horarios y estado de actividad.</p>
+    </div>
+    <a href="/admin" class="button-secondary">Volver al Home</a>
+  </div>
+
+  {{#if commerces.length}}
+    <div class="table-panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Comercio</th>
+            <th>Pedidos</th>
+            <th>Teléfono</th>
+            <th>Apertura</th>
+            <th>Cierre</th>
+            <th>Correo</th>
+            <th>Estado</th>
+            <th class="text-right">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each commerces}}
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  {{#if logo}}
+                    <img src="{{logo}}" alt="{{name}}" class="h-10 w-10 rounded-xl border border-slate-200 object-cover" />
+                  {{/if}}
+                  <div>
+                    <p class="font-bold text-slate-900">{{name}}</p>
+                    {{#if commerceTypeId.name}}
+                      <p class="text-xs text-slate-500">{{commerceTypeId.name}}</p>
+                    {{/if}}
+                  </div>
+                </div>
+              </td>
+              <td>{{formatInteger ordersCount}}</td>
+              <td>{{phone}}</td>
+              <td>{{openingTime}}</td>
+              <td>{{closingTime}}</td>
+              <td>{{email}}</td>
+              <td><span class="{{statusBadgeClass statusLabel}}">{{statusLabel}}</span></td>
+              <td class="text-right">
+                {{#if ownerId}}
+                  <form method="POST" action="/admin/commerces/{{ownerId}}/toggle-status" class="inline">
+                    {{#if isActive}}
+                      <button type="submit" class="button-danger">Inactivar</button>
+                    {{else}}
+                      <button type="submit" class="button-primary min-h-10 px-4 py-2">Activar</button>
+                    {{/if}}
+                  </form>
+                {{/if}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{else}}
+    <div class="empty-state">
+      No hay comercios registrados en el sistema todavía.
+    </div>
+  {{/if}}
+</section>

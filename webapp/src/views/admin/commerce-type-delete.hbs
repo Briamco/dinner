@@ -1,0 +1,17 @@
+<section class="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="form-panel text-center">
+    <h1 class="page-title">Eliminar tipo de comercio</h1>
+    <p class="mt-3 text-sm leading-6 text-slate-600">
+      ¿Está seguro que desea eliminar este tipo de comercio y todos los comercios asociado a este tipo?
+    </p>
+    <p class="mt-1 text-sm font-bold text-slate-800">{{commerceType.name}}</p>
+    <p class="mt-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-900">
+      Esta acción eliminará en cascada los <strong>{{formatInteger commerceType.commercesCount}} comercio(s)</strong> asociados junto con sus categorías, productos, pedidos y favoritos.
+    </p>
+
+    <form method="POST" action="/admin/commerce-types/{{commerceType.id}}/delete" class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/admin/commerce-types" class="button-secondary">Cancelar</a>
+      <button type="submit" class="button-danger">Aceptar</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<section class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="form-panel">
+    <div class="mb-6">
+      <h1 class="page-title">{{#if isEdit}}Editar tipo de comercio{{else}}Crear tipo de comercio{{/if}}</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        {{#if isEdit}}
+          Actualiza los datos del tipo de comercio. El ícono es opcional si deseas conservar el actual.
+        {{else}}
+          Todos los campos son requeridos para crear un tipo de comercio.
+        {{/if}}
+      </p>
+    </div>
+
+    {{> form_errors}}
+
+    <form method="POST" action="{{actionUrl}}" enctype="multipart/form-data" class="space-y-4" novalidate>
+      <div>
+        <label for="name" class="field-label">Nombre</label>
+        <input id="name" name="name" type="text" value="{{old.name}}" required class="field" />
+      </div>
+
+      <div>
+        <label for="description" class="field-label">Descripción</label>
+        <textarea id="description" name="description" rows="3" required class="field">{{old.description}}</textarea>
+      </div>
+
+      {{#if isEdit}}
+        {{#if commerceType.icon}}
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="field-label mb-2">Ícono actual</p>
+            <img src="{{commerceType.icon}}" alt="{{commerceType.name}}" class="h-16 w-16 rounded-2xl border border-slate-200 object-cover" />
+          </div>
+        {{/if}}
+      {{/if}}
+
+      <div>
+        <label for="icon" class="field-label">
+          Ícono {{#if isEdit}}<span class="font-normal text-slate-500">(opcional)</span>{{/if}}
+        </label>
+        <input
+          id="icon"
+          name="icon"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          {{#unless isEdit}}required{{/unless}}
+          class="field file:mr-4 file:rounded-xl file:border-0 file:bg-coral-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-coral-600"
+        />
+      </div>
+
+      <div class="form-actions">
+        <a href="/admin/commerce-types" class="button-secondary">Volver atrás</a>
+        <button type="submit" class="button-primary">{{#if isEdit}}Guardar cambios{{else}}Crear tipo de comercio{{/if}}</button>
+      </div>
+    </form>
+  </div>
+</section>

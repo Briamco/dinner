@@ -1,0 +1,66 @@
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-heading">
+    <div>
+      <h1 class="page-title">Administradores</h1>
+      <p class="mt-1 text-sm text-slate-600">Gestión de cuentas con acceso administrativo a AppCenar.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/admin" class="button-secondary">Volver al Home</a>
+      <a href="/admin/admins/create" class="button-primary">+ Crear administrador</a>
+    </div>
+  </div>
+
+  {{#if admins.length}}
+    <div class="table-panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Usuario</th>
+            <th>Cédula</th>
+            <th>Correo</th>
+            <th>Estado</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each admins}}
+            <tr>
+              <td class="font-bold">
+                {{fallbackText firstName}}
+                {{#if isDefaultAdmin}}
+                  <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-800">Por defecto</span>
+                {{/if}}
+                {{#if isSelf}}
+                  <span class="ml-1 rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-extrabold text-sky-800">Tú</span>
+                {{/if}}
+              </td>
+              <td>{{fallbackText lastName}}</td>
+              <td>{{userName}}</td>
+              <td>{{fallbackText cedula}}</td>
+              <td>{{email}}</td>
+              <td><span class="{{statusBadgeClass statusLabel}}">{{statusLabel}}</span></td>
+              <td class="text-right">
+                {{#if isProtected}}
+                  <span class="text-xs font-bold text-slate-400">Protegido</span>
+                {{else}}
+                  <div class="inline-flex flex-wrap justify-end gap-2">
+                    <a href="/admin/admins/{{id}}/edit" class="button-secondary min-h-10 px-3 py-1.5 text-xs">Editar</a>
+                    <a href="/admin/admins/{{id}}/toggle-status" class="{{#if isActive}}button-danger{{else}}button-primary min-h-10 px-3 py-1.5 text-xs{{/if}}">
+                      {{#if isActive}}Inactivar{{else}}Activar{{/if}}
+                    </a>
+                  </div>
+                {{/if}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{else}}
+    <div class="empty-state">
+      No hay administradores registrados.
+    </div>
+  {{/if}}
+</section>
