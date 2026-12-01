@@ -25,6 +25,14 @@ export default class BaseController {
     return Model.findById(id, projection, options);
   }
 
+  setFlash(req, { message = null, error = null } = {}) {
+    if (!req.session) return;
+    req.session.flash = {
+      ...(message ? { message } : {}),
+      ...(error ? { error } : {}),
+    };
+  }
+
   notFound(
     res,
     {

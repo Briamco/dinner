@@ -1,0 +1,54 @@
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-heading">
+    <div>
+      <h1 class="page-title">Tipos de Comercio</h1>
+      <p class="mt-1 text-sm text-slate-600">Categorías principales de comercios disponibles en la plataforma.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/admin" class="button-secondary">Volver al Home</a>
+      <a href="/admin/commerce-types/create" class="button-primary">+ Crear tipo de comercio</a>
+    </div>
+  </div>
+
+  {{#if commerceTypes.length}}
+    <div class="table-panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ícono</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Comercios</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each commerceTypes}}
+            <tr>
+              <td>
+                {{#if icon}}
+                  <img src="{{icon}}" alt="{{name}}" class="h-10 w-10 rounded-xl border border-slate-200 object-cover" />
+                {{else}}
+                  <span class="text-xs text-slate-400">Sin ícono</span>
+                {{/if}}
+              </td>
+              <td class="font-bold">{{name}}</td>
+              <td>{{description}}</td>
+              <td>{{formatInteger commercesCount}}</td>
+              <td class="text-right">
+                <div class="inline-flex flex-wrap justify-end gap-2">
+                  <a href="/admin/commerce-types/{{id}}/edit" class="button-secondary min-h-10 px-3 py-1.5 text-xs">Editar</a>
+                  <a href="/admin/commerce-types/{{id}}/delete" class="button-danger text-xs">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{else}}
+    <div class="empty-state">
+      No hay tipos de comercio registrados todavía.
+    </div>
+  {{/if}}
+</section>

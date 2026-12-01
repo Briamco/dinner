@@ -1,0 +1,137 @@
+<section class="auth-page -mx-4 -my-6 px-4 py-8 sm:-mx-6 sm:px-6 lg:-mx-8 lg:-my-10 lg:px-8 lg:py-12">
+<div class="form-panel">
+  <span class="auth-kicker">Crea tu cuenta</span>
+  <div class="mb-6">
+    <h1 class="page-title">Registro Cliente / Delivery</h1>
+    <p class="auth-intro mt-3">
+      Crea tu cuenta personal. Recibirás un enlace de activación en tu correo.
+    </p>
+  </div>
+
+  {{> form_errors}}
+
+  <form
+    method="POST"
+    action="/auth/register"
+    enctype="multipart/form-data"
+    class="space-y-4"
+    novalidate
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="firstName" class="field-label">Nombre</label>
+        <input
+          id="firstName"
+          name="firstName"
+          type="text"
+          value="{{old.firstName}}"
+          required
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="lastName" class="field-label">Apellido</label>
+        <input
+          id="lastName"
+          name="lastName"
+          type="text"
+          value="{{old.lastName}}"
+          required
+          class="field"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="phone" class="field-label">Teléfono</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          value="{{old.phone}}"
+          required
+          placeholder="809-000-0000"
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="email" class="field-label">Correo electrónico</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          value="{{old.email}}"
+          required
+          placeholder="correo@ejemplo.com"
+          class="field"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="userName" class="field-label">Usuario</label>
+        <input
+          id="userName"
+          name="userName"
+          type="text"
+          value="{{old.userName}}"
+          required
+          autocomplete="username"
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="role" class="field-label">Rol</label>
+        <select id="role" name="role" required class="field">
+          <option value="">Seleccione un rol</option>
+          {{#each roleOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="profileImage" class="field-label">Foto de perfil (opcional)</label>
+      <label class="file-dropzone" for="profileImage">
+        <input id="profileImage" name="profileImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+        <span class="file-dropzone-icon" aria-hidden="true"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l1.5-2h7L17 7h3v12H4V7Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <span class="file-dropzone-copy"><strong>Arrastra tu foto aquí</strong><small>o haz clic para seleccionar una imagen</small></span>
+        <img class="file-preview" alt="Vista previa de la foto de perfil" hidden />
+      </label>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="password" class="field-label">Contraseña</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          autocomplete="new-password"
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="confirmPassword" class="field-label">Confirmar contraseña</label>
+        <input
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          required
+          autocomplete="new-password"
+          class="field"
+        />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/auth/login" class="button-secondary">Volver a Login</a>
+      <button type="submit" class="button-primary">Crear cuenta</button>
+    </div>
+  </form>
+</div>
+</section>

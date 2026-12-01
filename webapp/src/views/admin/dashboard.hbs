@@ -1,0 +1,79 @@
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="page-heading">
+    <div>
+      <h1 class="page-title">Panel de Administración</h1>
+      <p class="mt-1 text-sm text-slate-600">Resumen general de pedidos, usuarios y catálogo de AppCenar.</p>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <article class="kpi-card">
+      <p class="text-xs font-extrabold tracking-wide text-slate-500 uppercase">Pedidos totales</p>
+      <p class="mt-2 text-3xl font-black text-slate-900">{{formatInteger metrics.totalOrders}}</p>
+      <p class="mt-1 text-xs text-slate-600">Histórico acumulado en la plataforma</p>
+    </article>
+
+    <article class="kpi-card">
+      <p class="text-xs font-extrabold tracking-wide text-slate-500 uppercase">Pedidos del día</p>
+      <p class="mt-2 text-3xl font-black text-coral-600">{{formatInteger metrics.todayOrders}}</p>
+      <p class="mt-1 text-xs text-slate-600">Registrados en la fecha actual</p>
+    </article>
+
+    <article class="kpi-card">
+      <p class="text-xs font-extrabold tracking-wide text-slate-500 uppercase">Productos creados</p>
+      <p class="mt-2 text-3xl font-black text-slate-900">{{formatInteger metrics.totalProducts}}</p>
+      <p class="mt-1 text-xs text-slate-600">Total en catálogos de comercios</p>
+    </article>
+
+    <article class="kpi-card">
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs font-extrabold tracking-wide text-slate-500 uppercase">Comercios</p>
+        <a href="/admin/commerces" class="text-link text-xs">Ver listado</a>
+      </div>
+      <div class="mt-3 flex items-baseline gap-6">
+        <div>
+          <span class="text-2xl font-black text-emerald-700">{{formatInteger metrics.commerces.active}}</span>
+          <span class="ml-1 text-xs font-bold text-slate-600">Activos</span>
+        </div>
+        <div>
+          <span class="text-2xl font-black text-slate-500">{{formatInteger metrics.commerces.inactive}}</span>
+          <span class="ml-1 text-xs font-bold text-slate-600">Inactivos</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs font-extrabold tracking-wide text-slate-500 uppercase">Clientes</p>
+        <a href="/admin/clients" class="text-link text-xs">Ver listado</a>
+      </div>
+      <div class="mt-3 flex items-baseline gap-6">
+        <div>
+          <span class="text-2xl font-black text-emerald-700">{{formatInteger metrics.clients.active}}</span>
+          <span class="ml-1 text-xs font-bold text-slate-600">Activos</span>
+        </div>
+        <div>
+          <span class="text-2xl font-black text-slate-500">{{formatInteger metrics.clients.inactive}}</span>
+          <span class="ml-1 text-xs font-bold text-slate-600">Inactivos</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs font-extrabold tracking-wide text-slate-500 uppercase">Deliveries</p>
+        <a href="/admin/deliveries" class="text-link text-xs">Ver listado</a>
+      </div>
+      <div class="mt-3 flex items-baseline gap-6">
+        <div>
+          <span class="text-2xl font-black text-emerald-700">{{formatInteger metrics.deliveries.active}}</span>
+          <span class="ml-1 text-xs font-bold text-slate-600">Activos</span>
+        </div>
+        <div>
+          <span class="text-2xl font-black text-slate-500">{{formatInteger metrics.deliveries.inactive}}</span>
+          <span class="ml-1 text-xs font-bold text-slate-600">Inactivos</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

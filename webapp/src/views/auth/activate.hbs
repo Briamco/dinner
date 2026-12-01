@@ -1,0 +1,18 @@
+<section class="auth-page -mx-4 -my-6 flex min-h-[calc(100vh-13rem)] items-center px-4 py-12 text-center sm:-mx-6 sm:px-6 lg:-mx-8 lg:-my-10 lg:px-8">
+<div class="form-panel w-full max-w-lg">
+  <span class="auth-kicker">Verificación de cuenta</span>
+  {{#if success}}
+    <span class="badge badge-success">Cuenta activada</span>
+    <h1 class="page-title mt-3">¡Activación exitosa!</h1>
+  {{else}}
+    <span class="badge badge-danger">Enlace inválido</span>
+    <h1 class="page-title mt-3">No se pudo activar la cuenta</h1>
+  {{/if}}
+
+  <p class="auth-intro mt-3">{{statusMessage}}</p>
+
+  <div class="mt-6 flex justify-center gap-3">
+    <a href="/auth/login" class="button-primary">Ir a iniciar sesión</a>
+  </div>
+</div>
+</section>

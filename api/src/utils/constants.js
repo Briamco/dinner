@@ -7,6 +7,13 @@ export const USER_ROLES = Object.freeze({
 
 export const USER_ROLE_VALUES = Object.freeze(Object.values(USER_ROLES));
 
+export const ROLE_DESCRIPTIONS = Object.freeze({
+  [USER_ROLES.ADMIN]: "System administrator with full management access",
+  [USER_ROLES.CLIENT]: "Customer who browses commerces and places orders",
+  [USER_ROLES.DELIVERY]: "Courier assigned to deliver orders to clients",
+  [USER_ROLES.COMMERCE]: "Business owner managing categories, products, and orders",
+});
+
 export const ORDER_STATUSES = Object.freeze({
   PENDING: "Pending",
   IN_PROGRESS: "InProgress",
@@ -14,6 +21,21 @@ export const ORDER_STATUSES = Object.freeze({
 });
 
 export const ORDER_STATUS_VALUES = Object.freeze(Object.values(ORDER_STATUSES));
+
+export const CONFIG_KEYS = Object.freeze({
+  ITBIS: "ITBIS",
+});
+
+export const CONFIG_VALUE_TYPES = Object.freeze({
+  NUMBER: "number",
+  STRING: "string",
+  BOOLEAN: "boolean",
+  JSON: "json",
+});
+
+export const CONFIG_VALUE_TYPE_VALUES = Object.freeze(
+  Object.values(CONFIG_VALUE_TYPES),
+);
 
 export const UPLOAD_FOLDERS = [
   "profiles",

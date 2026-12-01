@@ -1,22 +1,58 @@
-<nav aria-label="Navegación principal" class="border-b border-slate-800 bg-slate-950 text-white">
-  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+<nav aria-label="Navegación principal" class="site-nav">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
     <div class="flex items-center justify-between gap-4">
-      <a href="/" class="inline-flex items-center gap-3 font-extrabold tracking-tight text-white">
-        <img src="/images/appcenar.svg" alt="" width="36" height="36" class="h-9 w-9 rounded-xl" />
-        <span class="text-xl">App<span class="text-amber-400">Cenar</span></span>
+      <a href="/" class="brand-mark">
+        <img src="/images/appcenar.svg" alt="" width="40" height="40" />
+        <span class="text-xl">App<span class="text-coral-500">Cenar</span></span>
       </a>
       <button
         id="mobile-menu-toggle"
         type="button"
         aria-expanded="false"
         aria-controls="main-navigation"
-        class="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-700 px-3 py-1.5 text-sm font-bold text-slate-200 hover:bg-slate-800 lg:hidden"
+         class="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#eadbd6] px-4 py-1.5 text-sm font-bold text-slate-700 hover:bg-coral-50 lg:hidden"
       >
         Menú
       </button>
     </div>
     <ul id="main-navigation" class="hidden flex-col gap-1 lg:flex lg:flex-row lg:flex-wrap lg:items-center">
-      <li><a href="/" class="nav-link" {{#if (isNavActive currentPath "/")}}aria-current="page"{{/if}}>Inicio</a></li>
+      {{#if currentUser}}
+        {{#if (eq currentUser.role "Client")}}
+          <li><a href="/client" class="nav-link" {{#if (eq currentPath "/client")}}aria-current="page"{{/if}}>Home</a></li>
+          <li><a href="/client/profile" class="nav-link" {{#if (isNavActive currentPath "/client/profile")}}aria-current="page"{{/if}}>Mi perfil</a></li>
+          <li><a href="/client/orders" class="nav-link" {{#if (isNavActive currentPath "/client/orders")}}aria-current="page"{{/if}}>Mis pedidos</a></li>
+          <li><a href="/client/addresses" class="nav-link" {{#if (isNavActive currentPath "/client/addresses")}}aria-current="page"{{/if}}>Mis direcciones</a></li>
+          <li><a href="/client/favorites" class="nav-link" {{#if (isNavActive currentPath "/client/favorites")}}aria-current="page"{{/if}}>Mis favoritos</a></li>
+        {{else if (eq currentUser.role "Commerce")}}
+          <li><a href="/commerce" class="nav-link" {{#if (eq currentPath "/commerce")}}aria-current="page"{{/if}}>Home</a></li>
+          <li><a href="/commerce/profile" class="nav-link" {{#if (isNavActive currentPath "/commerce/profile")}}aria-current="page"{{/if}}>Mi perfil</a></li>
+          <li><a href="/commerce/categories" class="nav-link" {{#if (isNavActive currentPath "/commerce/categories")}}aria-current="page"{{/if}}>Categorías</a></li>
+          <li><a href="/commerce/products" class="nav-link" {{#if (isNavActive currentPath "/commerce/products")}}aria-current="page"{{/if}}>Productos</a></li>
+        {{else if (eq currentUser.role "Delivery")}}
+          <li><a href="/delivery" class="nav-link" {{#if (eq currentPath "/delivery")}}aria-current="page"{{/if}}>Home</a></li>
+          <li><a href="/delivery/profile" class="nav-link" {{#if (isNavActive currentPath "/delivery/profile")}}aria-current="page"{{/if}}>Mi perfil</a></li>
+        {{else if (eq currentUser.role "Admin")}}
+          <li><a href="/admin" class="nav-link" {{#if (eq currentPath "/admin")}}aria-current="page"{{/if}}>Home</a></li>
+          <li><a href="/admin/clients" class="nav-link" {{#if (isNavActive currentPath "/admin/clients")}}aria-current="page"{{/if}}>Clientes</a></li>
+          <li><a href="/admin/deliveries" class="nav-link" {{#if (isNavActive currentPath "/admin/deliveries")}}aria-current="page"{{/if}}>Deliveries</a></li>
+          <li><a href="/admin/commerces" class="nav-link" {{#if (isNavActive currentPath "/admin/commerces")}}aria-current="page"{{/if}}>Comercios</a></li>
+          <li><a href="/admin/configuration" class="nav-link" {{#if (isNavActive currentPath "/admin/configuration")}}aria-current="page"{{/if}}>Configuración</a></li>
+          <li><a href="/admin/commerce-types" class="nav-link" {{#if (isNavActive currentPath "/admin/commerce-types")}}aria-current="page"{{/if}}>Tipos de comercio</a></li>
+          <li><a href="/admin/admins" class="nav-link" {{#if (isNavActive currentPath "/admin/admins")}}aria-current="page"{{/if}}>Administradores</a></li>
+        {{/if}}
+        <li class="mt-2 border-t border-[#f0e3de] pt-2 lg:mt-0 lg:ml-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3">
+          <form method="POST" action="/auth/logout" class="inline">
+            <button type="submit" class="nav-link w-full text-left text-coral-600 lg:w-auto">
+              Cerrar sesión ({{currentUser.userName}})
+            </button>
+          </form>
+        </li>
+      {{else}}
+        <li><a href="/" class="nav-link" {{#if (isNavActive currentPath "/")}}aria-current="page"{{/if}}>Inicio</a></li>
+        <li><a href="/auth/login" class="nav-link" {{#if (isNavActive currentPath "/auth/login")}}aria-current="page"{{/if}}>Iniciar sesión</a></li>
+        <li><a href="/auth/register" class="nav-link" {{#if (isNavActive currentPath "/auth/register")}}aria-current="page"{{/if}}>Registro Cliente/Delivery</a></li>
+        <li><a href="/auth/register-commerce" class="nav-link" {{#if (isNavActive currentPath "/auth/register-commerce")}}aria-current="page"{{/if}}>Registro Comercio</a></li>
+      {{/if}}
     </ul>
   </div>
 </nav>

@@ -8,15 +8,19 @@
     <link rel="preload" href="/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
-    <header>
-      {{> navbar}}
-    </header>
-    <main class="mx-auto my-6 w-full max-w-7xl flex-1 px-4 sm:px-6 lg:my-8 lg:px-8">
+  <body class="flex min-h-screen flex-col bg-[#fffaf8] font-sans text-slate-900 antialiased">
+    {{#unless (isAuthPath currentPath)}}
+      <header>
+        {{> navbar}}
+      </header>
+    {{/unless}}
+    <main class="{{#if (isAuthPath currentPath)}}auth-main{{else}}mx-auto my-6 w-full max-w-7xl flex-1 px-4 sm:px-6 lg:my-10 lg:px-8{{/if}}">
       {{> alerts}}
       {{{body}}}
     </main>
-    <footer>{{> footer}}</footer>
+    {{#unless (isAuthPath currentPath)}}
+      <footer>{{> footer}}</footer>
+    {{/unless}}
     <script src="/js/main.js" defer></script>
   </body>
 </html>

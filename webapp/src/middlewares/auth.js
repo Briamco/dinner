@@ -1,10 +1,10 @@
 import { USER_ROLES } from "../utils/constants.js";
 
 const ROLE_HOME_PATHS = Object.freeze({
-  [USER_ROLES.CLIENT]: "/client",
-  [USER_ROLES.DELIVERY]: "/delivery",
-  [USER_ROLES.COMMERCE]: "/commerce",
-  [USER_ROLES.ADMIN]: "/admin",
+  [USER_ROLES.CLIENT.toLowerCase()]: "/client",
+  [USER_ROLES.DELIVERY.toLowerCase()]: "/delivery",
+  [USER_ROLES.COMMERCE.toLowerCase()]: "/commerce",
+  [USER_ROLES.ADMIN.toLowerCase()]: "/admin",
 });
 
 export function getRoleHomePath(role) {
