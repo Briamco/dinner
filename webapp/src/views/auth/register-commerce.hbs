@@ -1,0 +1,136 @@
+<section class="auth-page -mx-4 -my-6 px-4 py-8 sm:-mx-6 sm:px-6 lg:-mx-8 lg:-my-10 lg:px-8 lg:py-12">
+<div class="form-panel">
+  <span class="auth-kicker">Únete a AppCenar</span>
+  <div class="mb-6">
+    <h1 class="page-title">Registro de Comercio</h1>
+    <p class="auth-intro mt-3">
+      Registra tu comercio en AppCenar. Recibirás un enlace de activación en tu correo.
+    </p>
+  </div>
+
+  {{> form_errors}}
+
+  <form
+    method="POST"
+    action="/auth/register-commerce"
+    enctype="multipart/form-data"
+    class="space-y-4"
+    novalidate
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="name" class="field-label">Nombre del comercio</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          value="{{old.name}}"
+          required
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="commerceTypeId" class="field-label">Tipo de comercio</label>
+        <select id="commerceTypeId" name="commerceTypeId" required class="field">
+          <option value="">Seleccione un tipo</option>
+          {{#each commerceTypeOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="phone" class="field-label">Teléfono</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          value="{{old.phone}}"
+          required
+          placeholder="809-000-0000"
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="email" class="field-label">Correo electrónico</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          value="{{old.email}}"
+          required
+          placeholder="comercio@ejemplo.com"
+          class="field"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="openingTime" class="field-label">Hora de apertura</label>
+        <input
+          id="openingTime"
+          name="openingTime"
+          type="time"
+          value="{{old.openingTime}}"
+          required
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="closingTime" class="field-label">Hora de cierre</label>
+        <input
+          id="closingTime"
+          name="closingTime"
+          type="time"
+          value="{{old.closingTime}}"
+          required
+          class="field"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="logo" class="field-label">Logo del comercio</label>
+      <label class="file-dropzone" for="logo">
+        <input id="logo" name="logo" type="file" required accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+        <span class="file-dropzone-icon" aria-hidden="true"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l1.5-2h7L17 7h3v12H4V7Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <span class="file-dropzone-copy"><strong>Arrastra el logo aquí</strong><small>o haz clic para seleccionar una imagen</small></span>
+        <img class="file-preview" alt="Vista previa del logo del comercio" hidden />
+      </label>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="password" class="field-label">Contraseña</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          autocomplete="new-password"
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="confirmPassword" class="field-label">Confirmar contraseña</label>
+        <input
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          required
+          autocomplete="new-password"
+          class="field"
+        />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/auth/login" class="button-secondary">Volver a Login</a>
+      <button type="submit" class="button-primary">Registrar comercio</button>
+    </div>
+  </form>
+</div>
+</section>
