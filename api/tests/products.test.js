@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
@@ -52,6 +52,8 @@ function buildProductForm({
   categoryId = String(category._id),
   includeImage = true,
   imageName = "product.png",
+  imageType = "image/png",
+  imageBytes = TINY_PNG,
 } = {}) {
   const form = new FormData();
   form.append("name", name);
@@ -61,11 +63,15 @@ function buildProductForm({
   if (includeImage) {
     form.append(
       "image",
-      new Blob([TINY_PNG], { type: "image/png" }),
+      new Blob([imageBytes], { type: imageType }),
       imageName,
     );
   }
   return form;
+}
+
+function uploadedProductImages() {
+  return readdirSync(path.join(tempUploadsDir, "products"));
 }
 
 function imageDiskPath(webPath) {
@@ -229,6 +235,29 @@ test("Products support multipart CRUD, validation, and commerce ownership", asyn
     body: buildProductForm({ includeImage: false }),
   });
   assert.equal(missingImage.status, 400);
+  assert.deepEqual(uploadedProductImages(), []);
+
+  const unsupportedImage = await fetch(`${baseUrl}/api/products`, {
+    method: "POST",
+    headers,
+    body: buildProductForm({
+      imageName: "unsupported.gif",
+      imageType: "image/gif",
+    }),
+  });
+  assert.equal(unsupportedImage.status, 400);
+  assert.deepEqual(uploadedProductImages(), []);
+
+  const oversizedImage = await fetch(`${baseUrl}/api/products`, {
+    method: "POST",
+    headers,
+    body: buildProductForm({
+      imageBytes: Buffer.alloc(5 * 1024 * 1024 + 1),
+      imageName: "oversized.png",
+    }),
+  });
+  assert.equal(oversizedImage.status, 400);
+  assert.deepEqual(uploadedProductImages(), []);
 
   const invalidPrice = await fetch(`${baseUrl}/api/products`, {
     method: "POST",
@@ -236,6 +265,7 @@ test("Products support multipart CRUD, validation, and commerce ownership", asyn
     body: buildProductForm({ price: "not-a-number" }),
   });
   assert.equal(invalidPrice.status, 400);
+  assert.deepEqual(uploadedProductImages(), []);
 
   const belowMinimumPrice = await fetch(`${baseUrl}/api/products`, {
     method: "POST",
@@ -243,6 +273,7 @@ test("Products support multipart CRUD, validation, and commerce ownership", asyn
     body: buildProductForm({ price: "0" }),
   });
   assert.equal(belowMinimumPrice.status, 400);
+  assert.deepEqual(uploadedProductImages(), []);
 
   const invalidCategoryId = await fetch(`${baseUrl}/api/products`, {
     method: "POST",
@@ -250,6 +281,7 @@ test("Products support multipart CRUD, validation, and commerce ownership", asyn
     body: buildProductForm({ categoryId: "invalid-id" }),
   });
   assert.equal(invalidCategoryId.status, 400);
+  assert.deepEqual(uploadedProductImages(), []);
 
   const foreignCategory = await fetch(`${baseUrl}/api/products`, {
     method: "POST",
@@ -257,6 +289,7 @@ test("Products support multipart CRUD, validation, and commerce ownership", asyn
     body: buildProductForm({ categoryId: String(otherCategory._id) }),
   });
   assert.equal(foreignCategory.status, 404);
+  assert.deepEqual(uploadedProductImages(), []);
 
   const createRes = await fetch(`${baseUrl}/api/products`, {
     method: "POST",
