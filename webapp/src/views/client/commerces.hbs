@@ -1,0 +1,32 @@
+<section class="client-shell">
+  <div class="page-heading">
+    <div>
+      <a href="/client" class="text-link text-sm">&#8592; Volver al inicio</a>
+      <h1 class="page-title mt-3">Comercios de {{type.name}}</h1>
+      <p class="mt-2 text-sm text-slate-600">Elige un comercio para ver su catálogo.</p>
+    </div>
+  </div>
+
+  <form method="GET" action="/client/commerces/{{type._id}}" class="search-bar">
+    <label class="sr-only" for="commerce-search">Buscar comercio</label>
+    <input id="commerce-search" name="search" value="{{search}}" placeholder="Buscar por nombre..." />
+    <button type="submit" class="button-primary">Buscar</button>
+  </form>
+  <p class="mt-5 text-sm font-extrabold text-slate-700">{{commerces.length}} comercios disponibles</p>
+
+  <div class="commerce-list mt-4">
+    {{#each commerces}}
+      <div class="commerce-list-card">
+        <a href="/client/{{_id}}/catalog" class="commerce-list-link">
+          <img src="{{logo}}" alt="Logo de {{name}}" data-fallback="/images/appcenar.svg" />
+          <span><strong>{{name}}</strong><small>{{description}}</small></span>
+        </a>
+        <form method="POST" action="/client/commerces/{{../type._id}}/favorite/{{_id}}">
+          <button type="submit" class="favorite-button" aria-label="Marcar {{name}} como favorito">&#9825;</button>
+        </form>
+      </div>
+    {{else}}
+      <div class="empty-state">No encontramos comercios para esta búsqueda.</div>
+    {{/each}}
+  </div>
+</section>

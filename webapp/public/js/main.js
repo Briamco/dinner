@@ -1,6 +1,10 @@
 const menuToggle = document.getElementById("mobile-menu-toggle");
 const mainNav = document.getElementById("main-navigation");
 
+document.querySelectorAll(".toast-notification").forEach((notification) => {
+  window.setTimeout(() => notification.remove(), 2000);
+});
+
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const isHidden = mainNav.classList.contains("hidden");
@@ -64,4 +68,27 @@ document.querySelectorAll(".file-dropzone").forEach((dropzone) => {
     input.files = transfer.files;
     showPreview(file);
   });
+});
+
+document.querySelectorAll('input[type="password"]').forEach((input) => {
+  const wrapper = document.createElement("span");
+  wrapper.className = "password-field";
+  input.parentNode.insertBefore(wrapper, input);
+  wrapper.appendChild(input);
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "password-toggle";
+  toggle.setAttribute("aria-label", "Mostrar contraseña");
+  toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>`;
+  toggle.addEventListener("click", () => {
+    const isPassword = input.type === "password";
+    input.type = isPassword ? "text" : "password";
+    toggle.setAttribute(
+      "aria-label",
+      isPassword ? "Ocultar contraseña" : "Mostrar contraseña",
+    );
+    toggle.classList.toggle("is-visible", isPassword);
+  });
+  wrapper.appendChild(toggle);
 });
