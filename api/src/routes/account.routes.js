@@ -32,6 +32,50 @@ router.use(authenticateJwt);
  *     responses:
  *       200:
  *         description: Authenticated user profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 firstName:
+ *                   type: string
+ *                 lastName:
+ *                   type: string
+ *                 userName:
+ *                   type: string
+ *                 email:
+ *                   type: string
+ *                   format: email
+ *                 phone:
+ *                   type: string
+ *                 profileImage:
+ *                   type: string
+ *                   nullable: true
+ *                 role:
+ *                   type: string
+ *                   enum: [Admin, Client, Delivery, Commerce]
+ *                 isActive:
+ *                   type: boolean
+ *                 createdAt:
+ *                   type: string
+ *                   format: date-time
+ *                 updatedAt:
+ *                   type: string
+ *                   format: date-time
+ *             example:
+ *               id: 64b000000000000000000001
+ *               firstName: Alex
+ *               lastName: Rivera
+ *               userName: alex.rivera
+ *               email: alex@example.com
+ *               phone: "8095550101"
+ *               profileImage: /uploads/profiles/alex.png
+ *               role: Client
+ *               isActive: true
+ *               createdAt: "2026-12-03T14:00:00.000Z"
+ *               updatedAt: "2026-12-03T14:00:00.000Z"
  *       401:
  *         description: Unauthorized
  *         content:
@@ -68,13 +112,17 @@ router.get("/me", accountController.getMe);
  *             properties:
  *               firstName:
  *                 type: string
+ *                 example: Alex
  *               lastName:
  *                 type: string
+ *                 example: Rivera
  *               email:
  *                 type: string
  *                 format: email
+ *                 example: alex@example.com
  *               phone:
  *                 type: string
+ *                 example: "8095550101"
  *               openingTime:
  *                 type: string
  *                 example: "08:00"
@@ -90,6 +138,27 @@ router.get("/me", accountController.getMe);
  *     responses:
  *       200:
  *         description: Updated profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 userName:
+ *                   type: string
+ *                 email:
+ *                   type: string
+ *                 role:
+ *                   type: string
+ *                 isActive:
+ *                   type: boolean
+ *             example:
+ *               id: 64b000000000000000000001
+ *               userName: alex.rivera
+ *               email: alex@example.com
+ *               role: Client
+ *               isActive: true
  *       400:
  *         description: Validation failed
  *         content:

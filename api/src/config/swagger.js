@@ -11,28 +11,29 @@ const swaggerOptions = {
       title: "ApiCenar API",
       version: "1.0.0",
       description:
-        "API RESTful para la plataforma de pedidos de comida ApiCenar con autenticación JWT, validación de datos, carga de archivos y persistencia en MongoDB.",
+        "REST API for the ApiCenar food ordering platform with JWT authentication, data validation, file uploads, and MongoDB persistence.",
     },
     servers: [
       {
         url: appUrl,
-        description: "Servidor principal",
+        description: "Primary API server",
       },
     ],
+    security: [{ bearerAuth: [] }],
     tags: [
-      { name: "Health", description: "Estado del servicio" },
-      { name: "Auth", description: "Autenticación, registro y recuperación" },
-      { name: "Account", description: "Perfil del usuario autenticado" },
-      { name: "Commerce Catalog", description: "Catálogo público para clientes" },
-      { name: "Orders", description: "Gestión de pedidos" },
-      { name: "Addresses", description: "Direcciones de entrega del cliente" },
-      { name: "Favorites", description: "Comercios favoritos del cliente" },
-      { name: "Categories", description: "Categorías de productos del comercio" },
-      { name: "Products", description: "Productos del comercio" },
-      { name: "Admin Dashboard", description: "Indicadores del administrador" },
-      { name: "Admin Users", description: "Gestión de usuarios por administrador" },
-      { name: "Configurations", description: "Configuraciones del sistema" },
-      { name: "Commerce Types", description: "Tipos de comercio" },
+      { name: "Health", description: "Service health status" },
+      { name: "Auth", description: "Authentication, registration, and account recovery" },
+      { name: "Account", description: "Authenticated user profile" },
+      { name: "Commerce Catalog", description: "Customer commerce catalog" },
+      { name: "Orders", description: "Order management" },
+      { name: "Addresses", description: "Customer delivery addresses" },
+      { name: "Favorites", description: "Customer favorite commerces" },
+      { name: "Categories", description: "Commerce product categories" },
+      { name: "Products", description: "Commerce products" },
+      { name: "Admin Dashboard", description: "Administrator metrics" },
+      { name: "Admin Users", description: "Administrator user management" },
+      { name: "Configurations", description: "System configurations" },
+      { name: "Commerce Types", description: "Commerce type management" },
     ],
     components: {
       securitySchemes: {
@@ -40,18 +41,23 @@ const swaggerOptions = {
           type: "http",
           scheme: "bearer",
           bearerFormat: "JWT",
-          description: "Token JWT obtenido en POST /api/auth/login",
+          description: "JWT access token obtained from POST /api/auth/login",
         },
       },
       schemas: {
         ErrorResponse: {
           type: "object",
+          example: { message: "Resource not found" },
           properties: {
             message: { type: "string", example: "Resource not found" },
           },
         },
         ValidationErrorItem: {
           type: "object",
+          example: {
+            field: "email",
+            message: "Email is required",
+          },
           properties: {
             field: { type: "string", example: "email" },
             message: { type: "string", example: "Email is required" },
@@ -59,6 +65,10 @@ const swaggerOptions = {
         },
         ValidationErrorResponse: {
           type: "object",
+          example: {
+            message: "Validation failed",
+            errors: [{ field: "email", message: "Email is required" }],
+          },
           properties: {
             message: { type: "string", example: "Validation failed" },
             errors: {
@@ -67,8 +77,31 @@ const swaggerOptions = {
             },
           },
         },
+        BadRequestResponse: {
+          oneOf: [
+            { $ref: "#/components/schemas/ErrorResponse" },
+            { $ref: "#/components/schemas/ValidationErrorResponse" },
+          ],
+          example: {
+            message: "Validation failed",
+            errors: [{ field: "email", message: "Email is required" }],
+          },
+        },
+        SuccessMessageResponse: {
+          type: "object",
+          properties: {
+            message: { type: "string" },
+          },
+          example: { message: "Operation completed successfully" },
+        },
         PaginationMeta: {
           type: "object",
+          example: {
+            page: 1,
+            pageSize: 10,
+            total: 42,
+            totalPages: 5,
+          },
           properties: {
             page: { type: "integer", example: 1 },
             pageSize: { type: "integer", example: 10 },
@@ -82,5 +115,79 @@ const swaggerOptions = {
   apis: [path.join(srcRoot, "routes", "**", "*.js").replace(/\\/g, "/")],
 };
 
-export const swaggerSpec = await Promise.resolve(swaggerJsdoc(swaggerOptions));
+const generatedSwaggerSpec = swaggerJsdoc(swaggerOptions);
+
+const errorResponseExamples = {
+  400: {
+    schema: { $ref: "#/components/schemas/BadRequestResponse" },
+    examples: {
+      validation: {
+        summary: "Field validation failed",
+        value: {
+          message: "Validation failed",
+          errors: [{ field: "email", message: "Email is required" }],
+        },
+      },
+      businessRule: {
+        summary: "The request violates a business rule",
+        value: { message: "Invalid request" },
+      },
+    },
+  },
+  401: {
+    schema: { $ref: "#/components/schemas/ErrorResponse" },
+    examples: {
+      unauthorized: {
+        summary: "Missing or invalid access token",
+        value: { message: "Unauthorized" },
+      },
+    },
+  },
+  403: {
+    schema: { $ref: "#/components/schemas/ErrorResponse" },
+    examples: {
+      forbidden: {
+        summary: "Insufficient role permissions",
+        value: { message: "Forbidden: insufficient role permissions" },
+      },
+    },
+  },
+  404: {
+    schema: { $ref: "#/components/schemas/ErrorResponse" },
+    examples: {
+      notFound: {
+        summary: "The requested resource does not exist",
+        value: { message: "Resource not found" },
+      },
+    },
+  },
+  409: {
+    schema: { $ref: "#/components/schemas/ErrorResponse" },
+    examples: {
+      conflict: {
+        summary: "The request conflicts with the current resource state",
+        value: { message: "Resource conflict" },
+      },
+    },
+  },
+};
+
+for (const pathItem of Object.values(generatedSwaggerSpec.paths)) {
+  for (const [method, operation] of Object.entries(pathItem)) {
+    if (!["get", "post", "put", "patch", "delete"].includes(method)) continue;
+
+    for (const [statusCode, response] of Object.entries(operation.responses || {})) {
+      const standardExample = errorResponseExamples[statusCode];
+      if (!standardExample) continue;
+
+      response.content ??= {};
+      response.content["application/json"] ??= {};
+      const mediaType = response.content["application/json"];
+      mediaType.schema = standardExample.schema;
+      mediaType.examples ??= standardExample.examples;
+    }
+  }
+}
+
+export const swaggerSpec = generatedSwaggerSpec;
 export default swaggerSpec;

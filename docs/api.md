@@ -544,15 +544,14 @@ Descripción: Retorna el listado paginado de pedidos del cliente autenticado, co
 
 **Parámetros**
 
-- status
 - page
 - pageSize
-- sortBy
-- sortDirection
+- status (opcional: Pending, InProgress o Completed)
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 401 Unauthorized
 - 403 Forbidden
 
@@ -579,15 +578,14 @@ Descripción: Retorna el listado paginado de pedidos del commerce autenticado, o
 
 **Parámetros**
 
-- status
 - page
 - pageSize
-- sortBy
-- sortDirection
+- status (opcional: Pending, InProgress o Completed)
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 401 Unauthorized
 - 403 Forbidden
 
@@ -595,11 +593,12 @@ Descripción: Retorna el listado paginado de pedidos del commerce autenticado, o
 
 `GET /api/orders/commerce/{id}`
 
-Descripción: Retorna el detalle de un pedido del commerce autenticado. Si el pedido está Pending, debe permitir identificar que puede ser asignado a delivery.
+Descripción: Retorna el detalle de un pedido del commerce autenticado. Incluye `canAssignDelivery`, que solo es `true` cuando el pedido está Pending.
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 404 Not Found
 - 401 Unauthorized
 - 403 Forbidden
@@ -614,7 +613,7 @@ Descripción: Busca automáticamente el primer delivery disponible y lo asigna a
 
 - Solo el commerce dueño del pedido puede ejecutarlo.
 - Solo puede ejecutarse sobre pedidos Pending.
-- Debe existir al menos un delivery activo y disponible.
+- Debe existir al menos un delivery activo, disponible y sin otro pedido InProgress.
 - El delivery asignado no puede tener otro pedido en proceso.
 - Si no hay delivery disponible, debe retornar el error de negocio.
 
@@ -633,19 +632,18 @@ Descripción: Busca automáticamente el primer delivery disponible y lo asigna a
 
 `GET /api/orders/delivery`
 
-Descripción: Retorna los pedidos asignados al delivery autenticado.
+Descripción: Retorna los pedidos asignados al delivery autenticado, ordenados del más reciente al más antiguo. La dirección solo se incluye para pedidos InProgress.
 
 **Parámetros**
 
-- status
 - page
 - pageSize
-- sortBy
-- sortDirection
+- status (opcional: Pending, InProgress o Completed)
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 401 Unauthorized
 - 403 Forbidden
 
@@ -653,11 +651,12 @@ Descripción: Retorna los pedidos asignados al delivery autenticado.
 
 `GET /api/orders/delivery/{id}`
 
-Descripción: Retorna el detalle del pedido asignado al delivery autenticado. Si el pedido está InProgress, debe incluir la dirección de entrega. Si está Completed, la dirección no debe mostrarse más.
+Descripción: Retorna el detalle del pedido asignado al delivery autenticado. Si está InProgress, incluye la dirección de entrega; en cualquier otro estado omite `addressId`, `addressSnapshot` y `address`.
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 404 Not Found
 - 401 Unauthorized
 - 403 Forbidden
@@ -799,9 +798,13 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 
 `GET /api/categories`
 
+Acepta los parámetros opcionales `page`, `pageSize`, `search`, `sortBy` (`name`, `createdAt` o `updatedAt`) y `sortDirection` (`asc` o `desc`). Cada elemento incluye `productsCount`, con el número de productos asociados a la categoría.
+
 #### 2. Get category by id
 
 `GET /api/categories/{id}`
+
+El identificador debe ser un ObjectId válido. Las categorías de otro commerce se responden como no encontradas.
 
 #### 3. Create category
 
@@ -820,6 +823,8 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 
 `PUT /api/categories/{id}`
 
+`name` y `description` son requeridos.
+
 #### 5. Delete category
 
 `DELETE /api/categories/{id}`
@@ -828,8 +833,9 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 
 - name y description son requeridos.
 - La categoría pertenece al commerce autenticado.
-- Debe retornar, cuando aplique, la cantidad de productos asociados.
-- La eliminación debe respetar la integridad de datos de productos relacionados según la implementación. En el sistema, los productos pertenecen a categorías del commerce dueño.
+- El listado y las respuestas de categoría incluyen `productsCount`.
+- La categoría no se puede eliminar mientras tenga productos asociados; responde `409 Conflict`. El producto debe eliminarse primero.
+- El modelo no declara un índice único para `name`, por lo que se permiten nombres repetidos dentro del mismo commerce.
 
 **Respuestas**
 
@@ -837,6 +843,7 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 - 201 Created
 - 204 No Content
 - 400 Bad Request
+- 409 Conflict
 - 404 Not Found
 - 401 Unauthorized
 - 403 Forbidden
@@ -853,9 +860,13 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 
 `GET /api/products`
 
+Acepta los parámetros opcionales `page`, `pageSize`, `search`, `categoryId`, `isActive`, `sortBy` (`name`, `price`, `createdAt`, `updatedAt` o `isActive`) y `sortDirection` (`asc` o `desc`). El listado solo incluye productos del commerce autenticado.
+
 #### 2. Get product by id
 
 `GET /api/products/{id}`
+
+El identificador debe ser un ObjectId válido. Los productos de otro commerce se responden como no encontrados.
 
 #### 3. Create product
 
@@ -871,6 +882,8 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 - categoryId (requerido)
 - image (requerido)
 
+`price` debe ser numérico y mayor o igual a `0.01`. `categoryId` debe ser un ObjectId válido y pertenecer al commerce autenticado. `image` debe ser una imagen `.jpg`, `.jpeg`, `.png` o `.webp` de hasta 5 MB.
+
 #### 4. Update product
 
 `PUT /api/products/{id}`
@@ -885,6 +898,8 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 - categoryId
 - image (opcional)
 
+`name`, `description`, `price` y `categoryId` son requeridos también al actualizar. Si se envía una imagen nueva, reemplaza la anterior.
+
 #### 5. Delete product
 
 `DELETE /api/products/{id}`
@@ -892,9 +907,10 @@ Todos los endpoints de este módulo requieren JWT con rol Commerce. Cada commerc
 **Reglas**
 
 - Todos los campos son requeridos al crear.
-- En edición la imagen es opcional.
+- En edición `name`, `description`, `price` y `categoryId` son requeridos; la imagen es opcional.
 - categoryId debe pertenecer al commerce autenticado.
 - El producto debe pertenecer al commerce autenticado.
+- Al reemplazar o eliminar un producto, se limpia el archivo de imagen anterior.
 
 **Respuestas**
 

@@ -78,6 +78,11 @@ export function registerHbsHelpers(hbs) {
     return current === target || current.startsWith(`${target}/`);
   });
 
+  hbs.registerHelper("cartSubtotal", (items = []) => {
+    const subtotal = items.reduce((sum, item) => sum + Number(item?.unitPrice || 0), 0);
+    return currencyFormatter.format(round2(subtotal));
+  });
+
   hbs.registerHelper("isAuthPath", (currentPath) => String(currentPath || "").startsWith("/auth/"));
 
   hbs.registerHelper("statusBadgeClass", (status) => {

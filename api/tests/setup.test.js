@@ -66,13 +66,163 @@ test("Swagger OpenAPI JSON y Swagger UI responden 200", async () => {
 
   assert.equal(specRes.status, 200);
   assert.equal(spec.openapi, "3.0.3");
-  assert.ok(spec.components?.securitySchemes?.bearerAuth);
-  assert.ok(spec.paths?.["/api/health"]);
+  assert.deepEqual(spec.components?.securitySchemes?.bearerAuth, {
+    type: "http",
+    scheme: "bearer",
+    bearerFormat: "JWT",
+    description: "JWT access token obtained from POST /api/auth/login",
+  });
+  assert.deepEqual(spec.security, [{ bearerAuth: [] }]);
+  const expectedOperations = [
+    ["Health", "/api/health", "get"],
+    ["Auth", "/api/auth/login", "post"],
+    ["Account", "/api/account/me", "get"],
+    ["Commerce Catalog", "/api/commerce", "get"],
+    ["Orders", "/api/orders", "post"],
+    ["Addresses", "/api/addresses", "get"],
+    ["Favorites", "/api/favorites", "post"],
+    ["Categories", "/api/categories", "post"],
+    ["Products", "/api/products", "post"],
+    ["Admin Dashboard", "/api/admin/dashboard", "get"],
+    ["Admin Users", "/api/admin/users/clients", "get"],
+    ["Configurations", "/api/configurations", "get"],
+    ["Commerce Types", "/api/admin/commerce-types", "post"],
+  ];
+  for (const [tag, route, method] of expectedOperations) {
+    assert.ok(spec.paths?.[route]?.[method], `Missing ${method} ${route}`);
+    assert.ok(spec.paths[route][method].tags.includes(tag));
+  }
+  assert.deepEqual(spec.paths["/api/health"].get.security, []);
+  assert.deepEqual(spec.paths["/api/auth/login"].post.security, []);
+  assert.deepEqual(spec.paths["/api/addresses"].get.security, [
+    { bearerAuth: [] },
+  ]);
 
-  const uiRes = await fetch(`${baseUrl}/api/docs/`);
+  const requestBodies = [
+    ["/api/auth/login", "post", "application/json"],
+    ["/api/auth/register-client", "post", "multipart/form-data"],
+    ["/api/auth/register-commerce", "post", "multipart/form-data"],
+    ["/api/account/me", "patch", "multipart/form-data"],
+    ["/api/orders", "post", "application/json"],
+    ["/api/addresses", "post", "application/json"],
+    ["/api/favorites", "post", "application/json"],
+    ["/api/categories", "post", "application/json"],
+    ["/api/products", "post", "multipart/form-data"],
+    ["/api/products/{id}", "put", "multipart/form-data"],
+    ["/api/admin/users/admins", "post", "application/json"],
+    ["/api/configurations/{key}", "put", "application/json"],
+    ["/api/admin/commerce-types", "post", "multipart/form-data"],
+  ];
+  for (const [route, method, mediaType] of requestBodies) {
+    const requestBody = spec.paths[route][method].requestBody;
+    assert.equal(requestBody.required, true, `${method} ${route} body is required`);
+    assert.ok(
+      requestBody.content[mediaType]?.schema,
+      `Missing ${mediaType} schema for ${method} ${route}`,
+    );
+  }
+  assert.equal(
+    spec.paths["/api/auth/register-client"].post.requestBody.content[
+      "multipart/form-data"
+    ].schema.properties.profileImage.format,
+    "binary",
+  );
+  assert.equal(
+    spec.paths["/api/admin/commerce-types"].post.requestBody.content[
+      "multipart/form-data"
+    ].schema.properties.icon.format,
+    "binary",
+  );
+  assert.equal(
+    spec.paths["/api/products"].post.requestBody.content[
+      "multipart/form-data"
+    ].schema.properties.image.format,
+    "binary",
+  );
+  assert.deepEqual(
+    spec.paths["/api/orders"].post.requestBody.content["application/json"]
+      .schema.required,
+    ["addressId", "items"],
+  );
+
+  for (const [route, methods] of Object.entries(spec.paths)) {
+    for (const [method, operation] of Object.entries(methods)) {
+      if (!["get", "post", "put", "patch", "delete"].includes(method)) continue;
+      for (const status of ["200", "201"]) {
+        const response = operation.responses[status];
+        if (!response) continue;
+        const example = response.content?.["application/json"]?.example;
+        assert.ok(example, `Missing ${status} example for ${method} ${route}`);
+      }
+      for (const status of ["400", "401", "403", "404", "409"]) {
+        const response = operation.responses[status];
+        if (!response) continue;
+        assert.ok(
+          Object.keys(response.content?.["application/json"]?.examples || {})
+            .length > 0,
+          `Missing ${status} example for ${method} ${route}`,
+        );
+      }
+      if (operation.responses["204"]) {
+        assert.equal(operation.responses["204"].content, undefined);
+      }
+    }
+  }
+  const commerceTypeQueryParams =
+    spec.paths["/api/commerce-types"].get.parameters;
+  assert.deepEqual(
+    commerceTypeQueryParams.find(({ name }) => name === "sortBy").schema.enum,
+    ["name", "createdAt", "updatedAt"],
+  );
+  const adminCommerceParams =
+    spec.paths["/api/admin/users/commerces"].get.parameters;
+  assert.equal(
+    adminCommerceParams.find(({ name }) => name === "pageSize").schema.maximum,
+    100,
+  );
+  assert.match(
+    adminCommerceParams.find(({ name }) => name === "commerceTypeId").schema
+      .pattern,
+    /\{24\}/,
+  );
+
+  const uiRes = await fetch(`${baseUrl}/api-docs`);
   const uiHtml = await uiRes.text();
   assert.equal(uiRes.status, 200);
   assert.match(uiHtml, /Swagger UI/i);
+
+  const legacyUiRes = await fetch(`${baseUrl}/api/docs/`);
+  assert.equal(legacyUiRes.status, 200);
+  assert.match(await legacyUiRes.text(), /Swagger UI/i);
+});
+
+test("List query validators reject undocumented sort fields and malformed filters", async () => {
+  const clientToken = signAccessToken({
+    sub: "000000000000000000000001",
+    role: "Client",
+  }).token;
+  const adminToken = signAccessToken({
+    sub: "000000000000000000000002",
+    role: "Admin",
+  }).token;
+
+  const invalidCatalogSort = await fetch(
+    `${baseUrl}/api/commerce-types?sortBy=unsupported`,
+    { headers: { Authorization: `Bearer ${clientToken}` } },
+  );
+  assert.equal(invalidCatalogSort.status, 400);
+
+  const invalidAdminSort = await fetch(
+    `${baseUrl}/api/admin/users/clients?sortBy=name`,
+    { headers: { Authorization: `Bearer ${adminToken}` } },
+  );
+  assert.equal(invalidAdminSort.status, 400);
+
+  const invalidCommerceType = await fetch(
+    `${baseUrl}/api/admin/users/commerces?commerceTypeId=invalid`,
+    { headers: { Authorization: `Bearer ${adminToken}` } },
+  );
+  assert.equal(invalidCommerceType.status, 400);
 });
 
 test("GET /api/unknown-route responde 404 JSON", async () => {

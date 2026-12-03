@@ -78,8 +78,32 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.CLIENT));
  *                         format: date-time
  *                 pagination:
  *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000050
+ *                   commerceId: 64b000000000000000000010
+ *                   commerce:
+ *                     id: 64b000000000000000000010
+ *                     name: Sample Restaurant
+ *                     description: Fresh meals prepared daily
+ *                     logo: /uploads/commerces/sample.png
+ *                     phone: "8095550103"
+ *                     openingTime: "08:00"
+ *                     closingTime: "22:00"
+ *                     commerceTypeId: 64b000000000000000000003
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *                   updatedAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/BadRequestResponse"
  *       401:
  *         description: Unauthorized
  *       403:
@@ -112,11 +136,36 @@ router.get(
  *             properties:
  *               commerceId:
  *                 type: string
+ *                 example: 64b000000000000000000010
  *     responses:
  *       201:
  *         description: Favorite created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 commerce:
+ *                   type: object
+ *             example:
+ *               id: 64b000000000000000000050
+ *               commerceId: 64b000000000000000000010
+ *               commerce:
+ *                 id: 64b000000000000000000010
+ *                 name: Sample Restaurant
+ *                 description: Fresh meals prepared daily
+ *                 logo: /uploads/commerces/sample.png
+ *                 commerceTypeId: 64b000000000000000000003
  *       400:
- *         description: Validation failed
+ *         description: Invalid commerce identifier
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/BadRequestResponse"
  *       401:
  *         description: Unauthorized
  *       403:

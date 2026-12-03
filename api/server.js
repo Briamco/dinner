@@ -9,7 +9,7 @@ try {
   await seedDatabase();
   app.listen(port, () => {
     console.log(`ApiCenar [${env}] disponible en http://localhost:${port}`);
-    console.log(`Swagger UI disponible en http://localhost:${port}/api/docs`);
+    console.log(`Swagger UI disponible en http://localhost:${port}/api-docs`);
   });
 } catch (error) {
   console.error(

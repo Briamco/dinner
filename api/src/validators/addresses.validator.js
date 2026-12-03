@@ -20,12 +20,14 @@ export const listAddressesQueryValidator = [
     .withMessage("search must be a string"),
   query("sortBy")
     .optional()
-    .trim()
-    .isString()
-    .withMessage("sortBy must be a string"),
+    .isIn(["createdAt", "updatedAt", "label", "city", "sector"])
+    .withMessage(
+      "sortBy must be createdAt, updatedAt, label, city, or sector",
+    ),
   query("sortDirection")
     .optional()
-    .isIn(["asc", "desc", "ASC", "DESC"])
+    .toLowerCase()
+    .isIn(["asc", "desc"])
     .withMessage("sortDirection must be asc or desc"),
 ];
 

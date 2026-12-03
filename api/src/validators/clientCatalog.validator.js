@@ -16,12 +16,12 @@ export const listCommerceTypesQueryValidator = [
     .withMessage("search must be a string"),
   query("sortBy")
     .optional()
-    .trim()
-    .isString()
-    .withMessage("sortBy must be a string"),
+    .isIn(["name", "createdAt", "updatedAt"])
+    .withMessage("sortBy must be name, createdAt, or updatedAt"),
   query("sortDirection")
     .optional()
-    .isIn(["asc", "desc", "ASC", "DESC"])
+    .toLowerCase()
+    .isIn(["asc", "desc"])
     .withMessage("sortDirection must be asc or desc"),
 ];
 

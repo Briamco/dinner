@@ -1,0 +1,22 @@
+<section class="client-shell">
+  <div class="page-heading">
+    <div><a href="/client/{{commerce._id}}/catalog" class="text-link text-sm">&#8592; Volver al catálogo</a><h1 class="page-title mt-3">¿Dónde lo entregamos?</h1><p class="mt-2 text-sm text-slate-600">Selecciona una dirección para confirmar tu pedido.</p></div>
+  </div>
+  {{> form_errors}}
+  <form method="POST" action="/client/checkout/{{commerce._id}}" class="checkout-layout">
+    <div class="address-panel">
+      <div class="flex items-center justify-between"><h2>Mis direcciones</h2><span class="badge badge-muted">{{addresses.length}}</span></div>
+      {{#each addresses}}
+        <label class="address-option"><input type="radio" name="addressId" value="{{_id}}" required /><span><strong>{{label}}</strong><small>{{description}}</small></span></label>
+      {{else}}
+        <div class="empty-state mt-4"><strong>No tienes direcciones guardadas.</strong><p class="mt-2">Agrega una dirección desde “Mis direcciones” para poder pedir.</p></div>
+      {{/each}}
+    </div>
+    <aside class="order-summary">
+      <div class="summary-commerce"><img src="{{commerce.logo}}" alt="" data-fallback="/images/appcenar.svg" /><strong>{{commerce.name}}</strong></div>
+      <div class="summary-lines"><div><span>Subtotal</span><strong>RD$ {{subtotal}}</strong></div><div><span>ITBIS ({{itbisPercentage}}%)</span><strong>RD$ {{itbisAmount}}</strong></div></div>
+      <div class="summary-total"><span>Total</span><strong>RD$ {{total}}</strong></div>
+      <button type="submit" class="button-primary w-full" {{#unless addresses.length}}disabled{{/unless}}>Pedir ahora</button>
+    </aside>
+  </form>
+</section>

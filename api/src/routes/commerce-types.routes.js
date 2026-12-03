@@ -76,6 +76,20 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.CLIENT));
  *                         format: date-time
  *                 pagination:
  *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000003
+ *                   name: Restaurant
+ *                   description: Prepared meals
+ *                   icon: /uploads/commerce-types/restaurant.png
+ *                   isActive: true
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *                   updatedAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *         content:

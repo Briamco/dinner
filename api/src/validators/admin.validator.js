@@ -23,30 +23,94 @@ export const paginationQueryValidator = [
     .optional()
     .isInt({ min: 1, max: 100 })
     .withMessage("pageSize must be an integer between 1 and 100"),
+  query("search")
+    .optional()
+    .isString()
+    .withMessage("search must be a string")
+    .bail()
+    .trim(),
   query("sortDirection")
     .optional()
-    .isIn(["asc", "desc", "ASC", "DESC"])
+    .toLowerCase()
+    .isIn(["asc", "desc"])
     .withMessage("sortDirection must be asc or desc"),
 ];
 
-export const listUsersQueryValidator = [
-  ...paginationQueryValidator,
-  query("isActive")
-    .optional()
-    .isIn(["true", "false"])
-    .withMessage("isActive must be true or false"),
-];
+function createUserListQueryValidator(sortFields) {
+  return [
+    ...paginationQueryValidator,
+    query("sortBy")
+      .optional()
+      .isIn(sortFields)
+      .withMessage(`sortBy must be one of: ${sortFields.join(", ")}`),
+    query("isActive")
+      .optional()
+      .isIn(["true", "false"])
+      .withMessage("isActive must be true or false"),
+  ];
+}
+
+export const listUsersQueryValidator = createUserListQueryValidator([
+  "createdAt",
+  "firstName",
+  "lastName",
+  "email",
+  "isActive",
+  "name",
+  "userName",
+  "updatedAt",
+]);
+
+export const listClientsQueryValidator = createUserListQueryValidator([
+  "createdAt",
+  "firstName",
+  "lastName",
+  "email",
+  "isActive",
+]);
 
 export const listDeliveriesQueryValidator = [
-  ...listUsersQueryValidator,
+  ...createUserListQueryValidator([
+    "createdAt",
+    "firstName",
+    "lastName",
+    "email",
+    "isActive",
+  ]),
   query("isAvailable")
     .optional()
     .isIn(["true", "false"])
     .withMessage("isAvailable must be true or false"),
 ];
 
+export const listCommercesQueryValidator = [
+  ...createUserListQueryValidator(["createdAt", "name"]),
+  query("commerceTypeId")
+    .optional()
+    .isMongoId()
+    .withMessage("commerceTypeId must be a valid identifier"),
+];
+
+export const listAdminsQueryValidator = createUserListQueryValidator([
+  "createdAt",
+  "firstName",
+  "lastName",
+  "userName",
+  "email",
+]);
+
+export const listCommerceTypesQueryValidator = createUserListQueryValidator([
+  "name",
+  "createdAt",
+  "updatedAt",
+]);
+
 export const listConfigurationsQueryValidator = [
   ...paginationQueryValidator,
+  query("sortBy")
+    .optional()
+    .isIn(["key", "createdAt", "updatedAt"])
+    .withMessage("sortBy must be key, createdAt, or updatedAt"),
   query("type")
     .optional()
     .isIn(CONFIG_VALUE_TYPE_VALUES)

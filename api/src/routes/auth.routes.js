@@ -22,6 +22,7 @@ const uploadCommerceLogo = createSingleImageUpload("commerces", "logo");
  *     tags:
  *       - Auth
  *     summary: Authenticate user and issue JWT token
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -63,6 +64,14 @@ const uploadCommerceLogo = createSingleImageUpload("commerces", "logo");
  *                     role:
  *                       type: string
  *                       enum: [Admin, Client, Delivery, Commerce]
+ *             example:
+ *               token: jwt-access-token
+ *               expiresAt: "2026-12-04T14:00:00.000Z"
+ *               user:
+ *                 id: 64b000000000000000000001
+ *                 userName: sample.admin
+ *                 email: admin@example.com
+ *                 role: Admin
  *       400:
  *         description: Validation failed
  *         content:
@@ -90,6 +99,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Register a new client account
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -108,31 +118,66 @@ router.post(
  *             properties:
  *               firstName:
  *                 type: string
+ *                 example: Alex
  *               lastName:
  *                 type: string
+ *                 example: Rivera
  *               userName:
  *                 type: string
+ *                 example: alex.rivera
  *               email:
  *                 type: string
  *                 format: email
+ *                 example: alex@example.com
  *               password:
  *                 type: string
+ *                 example: P@ssw0rd!
  *               confirmPassword:
  *                 type: string
+ *                 example: P@ssw0rd!
  *               phone:
  *                 type: string
+ *                 example: "8095550101"
  *               profileImage:
  *                 type: string
  *                 format: binary
  *     responses:
  *       201:
  *         description: Client registered and activation email dispatched
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 user:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     userName:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                     role:
+ *                       type: string
+ *                     isActive:
+ *                       type: boolean
+ *             example:
+ *               message: "Account created successfully. Please check your email to activate your account."
+ *               user:
+ *                 id: 64b000000000000000000001
+ *                 userName: alex.rivera
+ *                 email: alex@example.com
+ *                 role: Client
+ *                 isActive: false
  *       400:
  *         description: Validation failed or profile image missing
  *         content:
  *           application/json:
  *             schema:
- *               $ref: "#/components/schemas/ValidationErrorResponse"
+ *               $ref: "#/components/schemas/BadRequestResponse"
  *       409:
  *         description: Username or email already exists
  *         content:
@@ -155,6 +200,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Register a new delivery account
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -173,31 +219,69 @@ router.post(
  *             properties:
  *               firstName:
  *                 type: string
+ *                 example: Jordan
  *               lastName:
  *                 type: string
+ *                 example: Lee
  *               userName:
  *                 type: string
+ *                 example: jordan.lee
  *               email:
  *                 type: string
  *                 format: email
+ *                 example: jordan@example.com
  *               password:
  *                 type: string
+ *                 example: P@ssw0rd!
  *               confirmPassword:
  *                 type: string
+ *                 example: P@ssw0rd!
  *               phone:
  *                 type: string
+ *                 example: "8095550102"
  *               profileImage:
  *                 type: string
  *                 format: binary
  *     responses:
  *       201:
  *         description: Delivery registered and activation email dispatched
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 user:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     userName:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                     role:
+ *                       type: string
+ *                     isActive:
+ *                       type: boolean
+ *                     isAvailable:
+ *                       type: boolean
+ *             example:
+ *               message: "Account created successfully. Please check your email to activate your account."
+ *               user:
+ *                 id: 64b000000000000000000002
+ *                 userName: jordan.lee
+ *                 email: jordan@example.com
+ *                 role: Delivery
+ *                 isActive: false
+ *                 isAvailable: true
  *       400:
  *         description: Validation failed or profile image missing
  *         content:
  *           application/json:
  *             schema:
- *               $ref: "#/components/schemas/ValidationErrorResponse"
+ *               $ref: "#/components/schemas/BadRequestResponse"
  *       409:
  *         description: Username or email already exists
  *         content:
@@ -220,6 +304,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Register a new commerce user and commerce profile
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -240,19 +325,26 @@ router.post(
  *             properties:
  *               userName:
  *                 type: string
+ *                 example: sample.restaurant
  *               email:
  *                 type: string
  *                 format: email
+ *                 example: restaurant@example.com
  *               password:
  *                 type: string
+ *                 example: P@ssw0rd!
  *               confirmPassword:
  *                 type: string
+ *                 example: P@ssw0rd!
  *               name:
  *                 type: string
+ *                 example: Sample Restaurant
  *               description:
  *                 type: string
+ *                 example: Fresh meals prepared daily
  *               phone:
  *                 type: string
+ *                 example: "8095550103"
  *               openingTime:
  *                 type: string
  *                 example: "08:00"
@@ -261,18 +353,42 @@ router.post(
  *                 example: "22:00"
  *               commerceTypeId:
  *                 type: string
+ *                 example: 64b000000000000000000003
  *               logo:
  *                 type: string
  *                 format: binary
  *     responses:
  *       201:
  *         description: Commerce registered and activation email dispatched
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 user:
+ *                   type: object
+ *                 commerce:
+ *                   type: object
+ *             example:
+ *               message: "Commerce account created successfully. Please check your email to activate your account."
+ *               user:
+ *                 id: 64b000000000000000000004
+ *                 userName: sample.restaurant
+ *                 email: restaurant@example.com
+ *                 role: Commerce
+ *                 isActive: false
+ *               commerce:
+ *                 id: 64b000000000000000000005
+ *                 name: Sample Restaurant
+ *                 commerceTypeId: 64b000000000000000000003
  *       400:
  *         description: Validation failed, invalid commerce type, or logo missing
  *         content:
  *           application/json:
  *             schema:
- *               $ref: "#/components/schemas/ValidationErrorResponse"
+ *               $ref: "#/components/schemas/BadRequestResponse"
  *       409:
  *         description: Username or email already exists
  *         content:
@@ -295,6 +411,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Confirm and activate a user account using an activation token
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -306,9 +423,16 @@ router.post(
  *             properties:
  *               token:
  *                 type: string
+ *                 example: activation-token-from-email
  *     responses:
  *       200:
  *         description: Account confirmed successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/SuccessMessageResponse"
+ *             example:
+ *               message: "Account confirmed successfully. You can now log in."
  *       400:
  *         description: Validation failed, token expired, or token already used
  *         content:
@@ -336,6 +460,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Request a password reset email
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -347,9 +472,16 @@ router.post(
  *             properties:
  *               userNameOrEmail:
  *                 type: string
+ *                 example: alex@example.com
  *     responses:
  *       200:
  *         description: Password reset request processed
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/SuccessMessageResponse"
+ *             example:
+ *               message: "If an account matches that username or email, a password reset email has been sent."
  *       400:
  *         description: Validation failed
  *         content:
@@ -371,6 +503,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Reset password using a valid reset token
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -384,13 +517,22 @@ router.post(
  *             properties:
  *               token:
  *                 type: string
+ *                 example: password-reset-token-from-email
  *               password:
  *                 type: string
+ *                 example: N3wP@ssw0rd!
  *               confirmPassword:
  *                 type: string
+ *                 example: N3wP@ssw0rd!
  *     responses:
  *       200:
  *         description: Password reset successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/SuccessMessageResponse"
+ *             example:
+ *               message: "Password has been reset successfully."
  *       400:
  *         description: Validation failed or reset token expired
  *         content:

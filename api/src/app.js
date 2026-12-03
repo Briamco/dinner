@@ -28,7 +28,7 @@ app.get("/api/docs.json", (_req, res) => {
   res.json(swaggerSpec);
 });
 app.use(
-  "/api/docs",
+  ["/api/docs", "/api-docs"],
   swaggerUi.serve,
   swaggerUi.setup(swaggerSpec, {
     explorer: true,

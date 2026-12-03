@@ -38,7 +38,7 @@ npm run qa       # Inicia en entorno QA (apicenar_qa)
 ```
 
 Documentación interactiva OpenAPI 3.0.3:
-- Swagger UI: `http://localhost:4000/api/docs`
+- Swagger UI: `http://localhost:4000/api-docs` (también disponible en `/api/docs`)
 - Especificación JSON: `http://localhost:4000/api/docs.json`
 - Healthcheck: `GET http://localhost:4000/api/health`
 
