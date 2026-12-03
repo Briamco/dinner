@@ -1,18 +1,91 @@
-<section class="section-card relative overflow-hidden">
-  <div class="page-heading">
-    <div>
-        <span class="auth-kicker">Tu comida, a tu manera</span>
-        <h1 class="page-title max-w-2xl">Pide de tus comercios favoritos.</h1>
-        <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-        Comida, compras y entregas locales desde una sola cuenta. Inicia sesión para comenzar.
-      </p>
-    </div>
-     <span class="badge badge-amber">Pedidos locales · Entrega rápida</span>
-  </div>
+<div class="public-home">
+  <section class="home-hero">
+    <div class="home-hero-copy">
+      <span class="home-eyebrow"><span class="home-eyebrow-dot"></span> Comida local, sin complicaciones</span>
+      <h1>Lo que se te antoja, <em>llega.</em></h1>
+      <p class="home-hero-lead">Descubre restaurantes, tiendas y sabores cerca de ti. Pide en minutos y disfruta donde estés.</p>
 
-  <div class="mt-7 flex flex-wrap gap-3">
-    <a href="/auth/login" class="button-primary">Iniciar sesión</a>
-    <a href="/auth/register" class="button-secondary">Registrarme como Cliente o Delivery</a>
-    <a href="/auth/register-commerce" class="button-secondary">Registrar Comercio</a>
-  </div>
-</section>
+      <div class="home-hero-links">
+        <span><span class="home-check">✓</span> Entrega rápida</span>
+        <span><span class="home-check">✓</span> Comercios locales</span>
+        <span><span class="home-check">✓</span> Pide fácil</span>
+      </div>
+    </div>
+
+    <div class="home-hero-art" aria-label="Plato de comida preparado">
+      <div class="home-art-glow"></div>
+      <div class="home-art-card home-art-card-back">
+        <span>TOP</span>
+        <strong>Sabores<br />favoritos</strong>
+      </div>
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Bowl de comida fresca" />
+      <div class="home-delivery-badge"><span>⌁</span><strong>Entrega<br />rápida</strong></div>
+      <div class="home-art-card home-art-card-front"><span>★</span> 4.9 favoritos</div>
+    </div>
+  </section>
+
+  <section class="home-section home-categories-section" aria-labelledby="categories-title">
+    <div class="home-section-heading">
+      <div>
+        <span class="home-section-kicker">Explora por categoría</span>
+        <h2 id="categories-title">¿Qué se te antoja?</h2>
+      </div>
+      <a href="/auth/login" class="home-see-all">Ver todo <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-category-grid">
+      <a href="/auth/login" class="home-category home-category-orange">
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=360&q=80" alt="Pizza" />
+        <span>Pizza</span><small>Desde $250</small>
+      </a>
+      <a href="/auth/login" class="home-category home-category-yellow">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=360&q=80" alt="Hamburguesas" />
+        <span>Hamburguesas</span><small>Las más pedidas</small>
+      </a>
+      <a href="/auth/login" class="home-category home-category-green">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=360&q=80" alt="Comida saludable" />
+        <span>Saludable</span><small>Fresco y ligero</small>
+      </a>
+      <a href="/auth/login" class="home-category home-category-pink">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=360&q=80" alt="Postres" />
+        <span>Postres</span><small>Un dulce final</small>
+      </a>
+      <a href="/auth/login" class="home-category home-category-blue">
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=360&q=80" alt="Cocina local" />
+        <span>Cocina local</span><small>Sabor de aquí</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-section home-featured-section" aria-labelledby="featured-title">
+    <div class="home-section-heading">
+      <div>
+        <span class="home-section-kicker">Cerca de ti</span>
+        <h2 id="featured-title">Favoritos de la comunidad</h2>
+      </div>
+      <a href="/auth/login" class="home-see-all">Ver comercios <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-restaurant-grid">
+      <a href="/auth/login" class="home-restaurant-card">
+        <div class="home-restaurant-image"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=720&q=85" alt="Pizza artesanal" /><span class="home-offer-tag">-20%</span><span class="home-heart" aria-label="Favorito">♡</span></div>
+        <div class="home-restaurant-body"><div><h3>La Esquina Pizza</h3><p>Pizza · Italiana</p></div><span class="home-rating">★ 4.8</span></div>
+        <div class="home-restaurant-meta"><span>30-40 min</span><span>·</span><span>Entrega desde $50</span></div>
+      </a>
+      <a href="/auth/login" class="home-restaurant-card">
+        <div class="home-restaurant-image"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=720&q=85" alt="Hamburguesa con papas" /><span class="home-offer-tag home-offer-green">Top</span><span class="home-heart" aria-label="Favorito">♡</span></div>
+        <div class="home-restaurant-body"><div><h3>Brasa Burger</h3><p>Hamburguesas · Grill</p></div><span class="home-rating">★ 4.9</span></div>
+        <div class="home-restaurant-meta"><span>20-30 min</span><span>·</span><span>Entrega gratis</span></div>
+      </a>
+      <a href="/auth/login" class="home-restaurant-card">
+        <div class="home-restaurant-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=720&q=85" alt="Bowl saludable" /><span class="home-offer-tag home-offer-purple">Nuevo</span><span class="home-heart" aria-label="Favorito">♡</span></div>
+        <div class="home-restaurant-body"><div><h3>Verde y Fresco</h3><p>Saludable · Bowls</p></div><span class="home-rating">★ 4.7</span></div>
+        <div class="home-restaurant-meta"><span>25-35 min</span><span>·</span><span>Entrega desde $40</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-business-cta">
+    <div class="home-business-icon">✦</div>
+    <div><span class="home-section-kicker">Haz crecer tu negocio</span><h2>¿Tienes un restaurante?</h2><p>Llega a más clientes y recibe pedidos sin complicaciones.</p></div>
+    <a href="/auth/register-commerce" class="button-primary home-business-button">Registrar mi comercio <span aria-hidden="true">→</span></a>
+  </section>
+</div>

@@ -44,6 +44,7 @@ export default class BaseController {
     return res.status(404).render("404", {
       title,
       message,
+      error: message,
       backPath,
     });
   }

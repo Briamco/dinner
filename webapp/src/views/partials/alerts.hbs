@@ -1,10 +1,14 @@
 {{#if message}}
-  <div class="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-950 shadow-xs" role="status">
+  {{#unless error}}
+  <div class="toast-notification toast-success" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true">✓</span>
     {{message}}
   </div>
+  {{/unless}}
 {{/if}}
 {{#if error}}
-  <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-950 shadow-xs" role="alert">
+  <div class="toast-notification toast-error" role="alert" aria-live="assertive">
+    <span class="toast-icon" aria-hidden="true">!</span>
     {{error}}
   </div>
 {{/if}}

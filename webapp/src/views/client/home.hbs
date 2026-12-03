@@ -1,0 +1,31 @@
+<section class="client-shell">
+  <div class="page-heading">
+    <div>
+      <span class="auth-kicker">AppCenar para ti</span>
+      <h1 class="page-title">¿Qué se te antoja hoy?</h1>
+      <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600">Explora comercios locales y encuentra tu próxima comida favorita.</p>
+    </div>
+    <span class="badge badge-amber">Entrega rápida · Comercios locales</span>
+  </div>
+
+  <div class="client-hero">
+    <div>
+      <p class="text-sm font-extrabold uppercase tracking-[0.16em] text-orange-100">Sabor cerca de ti</p>
+      <h2>Todo lo que quieres, en un solo lugar.</h2>
+      <p>Elige una categoría para empezar a pedir.</p>
+    </div>
+    <span class="client-hero-mark" aria-hidden="true">&#127828;</span>
+  </div>
+
+  <div class="commerce-type-grid" aria-label="Tipos de comercio">
+    {{#each commerceTypes}}
+      <a href="/client/commerces/{{_id}}" class="commerce-type-card">
+        <span class="commerce-type-icon"><img src="{{icon}}" alt="" data-fallback="/images/appcenar.svg" /></span>
+        <span><strong>{{name}}</strong><small>{{description}}</small></span>
+        <span class="commerce-type-arrow" aria-hidden="true">&#8250;</span>
+      </a>
+    {{else}}
+      <div class="empty-state col-span-full">Todavía no hay tipos de comercio disponibles.</div>
+    {{/each}}
+  </div>
+</section>
