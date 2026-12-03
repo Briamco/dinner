@@ -544,15 +544,14 @@ Descripción: Retorna el listado paginado de pedidos del cliente autenticado, co
 
 **Parámetros**
 
-- status
 - page
 - pageSize
-- sortBy
-- sortDirection
+- status (opcional: Pending, InProgress o Completed)
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 401 Unauthorized
 - 403 Forbidden
 
@@ -579,15 +578,14 @@ Descripción: Retorna el listado paginado de pedidos del commerce autenticado, o
 
 **Parámetros**
 
-- status
 - page
 - pageSize
-- sortBy
-- sortDirection
+- status (opcional: Pending, InProgress o Completed)
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 401 Unauthorized
 - 403 Forbidden
 
@@ -595,11 +593,12 @@ Descripción: Retorna el listado paginado de pedidos del commerce autenticado, o
 
 `GET /api/orders/commerce/{id}`
 
-Descripción: Retorna el detalle de un pedido del commerce autenticado. Si el pedido está Pending, debe permitir identificar que puede ser asignado a delivery.
+Descripción: Retorna el detalle de un pedido del commerce autenticado. Incluye `canAssignDelivery`, que solo es `true` cuando el pedido está Pending.
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 404 Not Found
 - 401 Unauthorized
 - 403 Forbidden
@@ -614,7 +613,7 @@ Descripción: Busca automáticamente el primer delivery disponible y lo asigna a
 
 - Solo el commerce dueño del pedido puede ejecutarlo.
 - Solo puede ejecutarse sobre pedidos Pending.
-- Debe existir al menos un delivery activo y disponible.
+- Debe existir al menos un delivery activo, disponible y sin otro pedido InProgress.
 - El delivery asignado no puede tener otro pedido en proceso.
 - Si no hay delivery disponible, debe retornar el error de negocio.
 
@@ -633,19 +632,18 @@ Descripción: Busca automáticamente el primer delivery disponible y lo asigna a
 
 `GET /api/orders/delivery`
 
-Descripción: Retorna los pedidos asignados al delivery autenticado.
+Descripción: Retorna los pedidos asignados al delivery autenticado, ordenados del más reciente al más antiguo. La dirección solo se incluye para pedidos InProgress.
 
 **Parámetros**
 
-- status
 - page
 - pageSize
-- sortBy
-- sortDirection
+- status (opcional: Pending, InProgress o Completed)
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 401 Unauthorized
 - 403 Forbidden
 
@@ -653,11 +651,12 @@ Descripción: Retorna los pedidos asignados al delivery autenticado.
 
 `GET /api/orders/delivery/{id}`
 
-Descripción: Retorna el detalle del pedido asignado al delivery autenticado. Si el pedido está InProgress, debe incluir la dirección de entrega. Si está Completed, la dirección no debe mostrarse más.
+Descripción: Retorna el detalle del pedido asignado al delivery autenticado. Si está InProgress, incluye la dirección de entrega; en cualquier otro estado omite `addressId`, `addressSnapshot` y `address`.
 
 **Respuestas**
 
 - 200 OK
+- 400 Bad Request
 - 404 Not Found
 - 401 Unauthorized
 - 403 Forbidden
