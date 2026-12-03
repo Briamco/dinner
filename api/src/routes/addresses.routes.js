@@ -86,6 +86,23 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.CLIENT));
  *                         format: date-time
  *                 pagination:
  *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000040
+ *                   clientId: 64b000000000000000000001
+ *                   label: Home
+ *                   description: Building 4, apartment 3B
+ *                   street: 27th Street #10
+ *                   sector: Mirador Norte
+ *                   city: Santo Domingo
+ *                   reference: Near the main park
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *                   updatedAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *         content:
@@ -130,6 +147,36 @@ router.get(
  *     responses:
  *       200:
  *         description: Address details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 clientId:
+ *                   type: string
+ *                 label:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 street:
+ *                   type: string
+ *                 sector:
+ *                   type: string
+ *                 city:
+ *                   type: string
+ *                 reference:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000040
+ *               clientId: 64b000000000000000000001
+ *               label: Home
+ *               description: Building 4, apartment 3B
+ *               street: 27th Street #10
+ *               sector: Mirador Norte
+ *               city: Santo Domingo
+ *               reference: Near the main park
  *       400:
  *         description: Validation failed
  *         content:
@@ -189,9 +236,40 @@ router.get(
  *                 example: Apt 3B
  *               description:
  *                 type: string
+ *                 example: Building 4, apartment 3B
  *     responses:
  *       201:
  *         description: Address created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 clientId:
+ *                   type: string
+ *                 label:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 street:
+ *                   type: string
+ *                 sector:
+ *                   type: string
+ *                 city:
+ *                   type: string
+ *                 reference:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000040
+ *               clientId: 64b000000000000000000001
+ *               label: Home
+ *               description: Building 4, apartment 3B
+ *               street: 27th Street #10
+ *               sector: Mirador Norte
+ *               city: Santo Domingo
+ *               reference: Near the main park
  *       400:
  *         description: Validation failed
  *         content:
@@ -240,19 +318,55 @@ router.post(
  *             properties:
  *               label:
  *                 type: string
+ *                 example: Work
  *               street:
  *                 type: string
+ *                 example: 2 New Street
  *               sector:
  *                 type: string
+ *                 example: Naco
  *               city:
  *                 type: string
+ *                 example: Santo Domingo
  *               reference:
  *                 type: string
+ *                 example: Floor 4
  *               description:
  *                 type: string
+ *                 example: Floor 4, suite 5
  *     responses:
  *       200:
  *         description: Address updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 clientId:
+ *                   type: string
+ *                 label:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 street:
+ *                   type: string
+ *                 sector:
+ *                   type: string
+ *                 city:
+ *                   type: string
+ *                 reference:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000040
+ *               clientId: 64b000000000000000000001
+ *               label: Work
+ *               description: Floor 4, suite 5
+ *               street: 2 New Street
+ *               sector: Naco
+ *               city: Santo Domingo
+ *               reference: Floor 4
  *       400:
  *         description: Validation failed
  *       401:

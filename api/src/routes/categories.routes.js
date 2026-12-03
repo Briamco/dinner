@@ -80,6 +80,20 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.COMMERCE));
  *                         format: date-time
  *                 pagination:
  *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000020
+ *                   name: Main dishes
+ *                   description: Popular dishes
+ *                   commerceId: 64b000000000000000000010
+ *                   productsCount: 3
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *                   updatedAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *         content:
@@ -118,6 +132,27 @@ router.get(
  *     responses:
  *       200:
  *         description: Category details with associated product count
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 name:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 productsCount:
+ *                   type: integer
+ *             example:
+ *               id: 64b000000000000000000020
+ *               name: Main dishes
+ *               description: Popular dishes
+ *               commerceId: 64b000000000000000000010
+ *               productsCount: 3
  *       400:
  *         description: Invalid category identifier
  *       401:
@@ -155,11 +190,34 @@ router.get(
  *             properties:
  *               name:
  *                 type: string
+ *                 example: Main dishes
  *               description:
  *                 type: string
+ *                 example: Popular dishes
  *     responses:
  *       201:
  *         description: Category created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 name:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 productsCount:
+ *                   type: integer
+ *             example:
+ *               id: 64b000000000000000000020
+ *               name: Main dishes
+ *               description: Popular dishes
+ *               commerceId: 64b000000000000000000010
+ *               productsCount: 0
  *       400:
  *         description: Validation failed
  *       401:
@@ -203,11 +261,34 @@ router.post(
  *             properties:
  *               name:
  *                 type: string
+ *                 example: Main dishes
  *               description:
  *                 type: string
+ *                 example: Popular dishes
  *     responses:
  *       200:
  *         description: Category updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 name:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 productsCount:
+ *                   type: integer
+ *             example:
+ *               id: 64b000000000000000000020
+ *               name: Main dishes
+ *               description: Popular dishes
+ *               commerceId: 64b000000000000000000010
+ *               productsCount: 3
  *       400:
  *         description: Validation failed
  *       401:

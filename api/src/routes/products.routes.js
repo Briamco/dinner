@@ -96,6 +96,23 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.COMMERCE));
  *                         format: date-time
  *                 pagination:
  *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000030
+ *                   name: Chicken bowl
+ *                   description: Grilled chicken with rice
+ *                   price: 12.5
+ *                   image: /uploads/products/chicken.png
+ *                   categoryId: 64b000000000000000000020
+ *                   commerceId: 64b000000000000000000010
+ *                   isActive: true
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *                   updatedAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *       401:
@@ -130,6 +147,36 @@ router.get(
  *     responses:
  *       200:
  *         description: Product details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 name:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 price:
+ *                   type: number
+ *                 image:
+ *                   type: string
+ *                 categoryId:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 isActive:
+ *                   type: boolean
+ *             example:
+ *               id: 64b000000000000000000030
+ *               name: Chicken bowl
+ *               description: Grilled chicken with rice
+ *               price: 12.5
+ *               image: /uploads/products/chicken.png
+ *               categoryId: 64b000000000000000000020
+ *               commerceId: 64b000000000000000000010
+ *               isActive: true
  *       400:
  *         description: Invalid product identifier
  *       401:
@@ -170,19 +217,54 @@ router.get(
  *             properties:
  *               name:
  *                 type: string
+ *                 example: Chicken bowl
  *               description:
  *                 type: string
+ *                 example: Grilled chicken with rice
  *               price:
  *                 type: number
  *                 minimum: 0.01
+ *                 example: 12.5
  *               categoryId:
  *                 type: string
+ *                 example: 64b000000000000000000020
  *               image:
  *                 type: string
  *                 format: binary
+ *                 description: JPEG, PNG, or WEBP image up to 5 MB
  *     responses:
  *       201:
  *         description: Product created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 name:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 price:
+ *                   type: number
+ *                 image:
+ *                   type: string
+ *                 categoryId:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 isActive:
+ *                   type: boolean
+ *             example:
+ *               id: 64b000000000000000000030
+ *               name: Chicken bowl
+ *               description: Grilled chicken with rice
+ *               price: 12.5
+ *               image: /uploads/products/chicken.png
+ *               categoryId: 64b000000000000000000020
+ *               commerceId: 64b000000000000000000010
+ *               isActive: true
  *       400:
  *         description: Validation failed, invalid price, or image missing
  *       401:
@@ -229,19 +311,54 @@ router.post(
  *             properties:
  *               name:
  *                 type: string
+ *                 example: Chicken bowl
  *               description:
  *                 type: string
+ *                 example: Grilled chicken with rice
  *               price:
  *                 type: number
  *                 minimum: 0.01
+ *                 example: 12.5
  *               categoryId:
  *                 type: string
+ *                 example: 64b000000000000000000020
  *               image:
  *                 type: string
  *                 format: binary
+ *                 description: Optional JPEG, PNG, or WEBP image up to 5 MB
  *     responses:
  *       200:
  *         description: Product updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 name:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *                 price:
+ *                   type: number
+ *                 image:
+ *                   type: string
+ *                 categoryId:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 isActive:
+ *                   type: boolean
+ *             example:
+ *               id: 64b000000000000000000030
+ *               name: Chicken bowl
+ *               description: Grilled chicken with rice
+ *               price: 12.5
+ *               image: /uploads/products/chicken.png
+ *               categoryId: 64b000000000000000000020
+ *               commerceId: 64b000000000000000000010
+ *               isActive: true
  *       400:
  *         description: Validation failed or invalid price
  *       401:

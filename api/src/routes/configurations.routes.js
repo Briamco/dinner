@@ -56,6 +56,31 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.ADMIN));
  *     responses:
  *       200:
  *         description: Paginated list of configurations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 pagination:
+ *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000060
+ *                   key: ITBIS
+ *                   value: "18"
+ *                   parsedValue: 18
+ *                   type: number
+ *                   description: Tax percentage applied to orders
+ *                   updatedAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       401:
  *         description: Unauthorized
  *       403:
@@ -86,6 +111,30 @@ router.get(
  *     responses:
  *       200:
  *         description: Configuration entry
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 key:
+ *                   type: string
+ *                 value:
+ *                   type: string
+ *                 parsedValue:
+ *                   type: number
+ *                 type:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000060
+ *               key: ITBIS
+ *               value: "18"
+ *               parsedValue: 18
+ *               type: number
+ *               description: Tax percentage applied to orders
  *       401:
  *         description: Unauthorized
  *       403:
@@ -132,9 +181,32 @@ router.get(
  *                 example: "18"
  *               description:
  *                 type: string
+ *                 example: Tax percentage applied to orders
  *     responses:
  *       200:
  *         description: Configuration updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 key:
+ *                   type: string
+ *                 value:
+ *                   type: string
+ *                 parsedValue:
+ *                   type: number
+ *                 type:
+ *                   type: string
+ *                 description:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000060
+ *               key: ITBIS
+ *               value: "18"
+ *               parsedValue: 18
+ *               type: number
+ *               description: Tax percentage applied to orders
  *       400:
  *         description: Invalid value or key mismatch
  *       401:

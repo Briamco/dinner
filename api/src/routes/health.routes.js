@@ -32,6 +32,11 @@ const router = Router();
  *                 timestamp:
  *                   type: string
  *                   format: date-time
+ *             example:
+ *               status: ok
+ *               service: apicenar-api
+ *               environment: development
+ *               timestamp: "2026-12-03T14:00:00.000Z"
  */
 router.get("/", healthController.check);
 

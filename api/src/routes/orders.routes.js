@@ -38,9 +38,13 @@ const router = Router();
  *             properties:
  *               addressId:
  *                 type: string
+ *                 example: 64b000000000000000000040
  *               items:
  *                 type: array
  *                 minItems: 1
+ *                 example:
+ *                   - productId: 64b000000000000000000030
+ *                     quantity: 2
  *                 items:
  *                   type: object
  *                   required:
@@ -49,12 +53,48 @@ const router = Router();
  *                   properties:
  *                     productId:
  *                       type: string
+ *                       example: 64b000000000000000000030
  *                     quantity:
  *                       type: integer
  *                       minimum: 1
+ *                       example: 2
  *     responses:
  *       201:
  *         description: Order created in Pending status
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 status:
+ *                   type: string
+ *                   enum: [Pending, InProgress, Completed]
+ *                 commerceId:
+ *                   type: string
+ *                 clientId:
+ *                   type: string
+ *                 addressId:
+ *                   type: string
+ *                 subtotal:
+ *                   type: number
+ *                 itbisPercentage:
+ *                   type: number
+ *                 itbisAmount:
+ *                   type: number
+ *                 total:
+ *                   type: number
+ *             example:
+ *               id: 64b000000000000000000070
+ *               status: Pending
+ *               commerceId: 64b000000000000000000010
+ *               clientId: 64b000000000000000000001
+ *               addressId: 64b000000000000000000040
+ *               subtotal: 25
+ *               itbisPercentage: 18
+ *               itbisAmount: 4.5
+ *               total: 29.5
  *       400:
  *         description: Invalid order data or unavailable products
  *       401:
@@ -102,6 +142,33 @@ router.post(
  *     responses:
  *       200:
  *         description: Paginated list of the client's orders, newest first
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 pagination:
+ *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000070
+ *                   status: Pending
+ *                   commerce:
+ *                     id: 64b000000000000000000010
+ *                     name: Sample Restaurant
+ *                     logo: /uploads/commerces/sample.png
+ *                   total: 29.5
+ *                   itemsCount: 2
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *       401:
@@ -147,6 +214,34 @@ router.get(
  *     responses:
  *       200:
  *         description: Paginated commerce orders, newest first
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 pagination:
+ *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000070
+ *                   status: Pending
+ *                   commerce:
+ *                     id: 64b000000000000000000010
+ *                     name: Sample Restaurant
+ *                     logo: /uploads/commerces/sample.png
+ *                   total: 29.5
+ *                   itemsCount: 2
+ *                   clientId: 64b000000000000000000001
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *       401:
@@ -192,6 +287,39 @@ router.get(
  *     responses:
  *       200:
  *         description: Paginated assigned orders, newest first
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 pagination:
+ *                   $ref: "#/components/schemas/PaginationMeta"
+ *             example:
+ *               items:
+ *                 - id: 64b000000000000000000070
+ *                   status: InProgress
+ *                   commerce:
+ *                     id: 64b000000000000000000010
+ *                     name: Sample Restaurant
+ *                     logo: /uploads/commerces/sample.png
+ *                   total: 29.5
+ *                   itemsCount: 2
+ *                   commerceId: 64b000000000000000000010
+ *                   clientId: 64b000000000000000000001
+ *                   addressSnapshot:
+ *                     label: Home
+ *                     street: 27th Street #10
+ *                     city: Santo Domingo
+ *                   createdAt: "2026-12-03T14:00:00.000Z"
+ *               pagination:
+ *                 page: 1
+ *                 pageSize: 10
+ *                 total: 1
+ *                 totalPages: 1
  *       400:
  *         description: Validation failed
  *       401:
@@ -226,6 +354,61 @@ router.get(
  *     responses:
  *       200:
  *         description: Order details including address and item snapshots
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 clientId:
+ *                   type: string
+ *                 commerceId:
+ *                   type: string
+ *                 deliveryId:
+ *                   type: string
+ *                   nullable: true
+ *                 addressId:
+ *                   type: string
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 subtotal:
+ *                   type: number
+ *                 itbisPercentage:
+ *                   type: number
+ *                 itbisAmount:
+ *                   type: number
+ *                 total:
+ *                   type: number
+ *                 status:
+ *                   type: string
+ *                   enum: [Pending, InProgress, Completed]
+ *             example:
+ *               id: 64b000000000000000000070
+ *               clientId: 64b000000000000000000001
+ *               commerceId: 64b000000000000000000010
+ *               deliveryId: null
+ *               addressId: 64b000000000000000000040
+ *               addressSnapshot:
+ *                 label: Home
+ *                 street: 27th Street #10
+ *                 sector: Mirador Norte
+ *                 city: Santo Domingo
+ *                 reference: Near the main park
+ *               items:
+ *                 - productId: 64b000000000000000000030
+ *                   name: Chicken bowl
+ *                   image: /uploads/products/chicken.png
+ *                   unitPrice: 12.5
+ *                   quantity: 2
+ *                   lineTotal: 25
+ *               subtotal: 25
+ *               itbisPercentage: 18
+ *               itbisAmount: 4.5
+ *               total: 29.5
+ *               status: Pending
  *       400:
  *         description: Invalid order identifier
  *       401:
@@ -262,6 +445,20 @@ router.get(
  *     responses:
  *       200:
  *         description: Order details and whether delivery assignment is available
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 canAssignDelivery:
+ *                   type: boolean
+ *                 status:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000070
+ *               status: Pending
+ *               total: 29.5
+ *               canAssignDelivery: true
  *       400:
  *         description: Invalid order identifier
  *       401:
@@ -298,6 +495,25 @@ router.get(
  *     responses:
  *       200:
  *         description: Order details; address is included only while InProgress
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 status:
+ *                   type: string
+ *                 addressSnapshot:
+ *                   type: object
+ *             example:
+ *               id: 64b000000000000000000070
+ *               status: InProgress
+ *               deliveryId: 64b000000000000000000002
+ *               addressSnapshot:
+ *                 label: Home
+ *                 street: 27th Street #10
+ *                 city: Santo Domingo
  *       400:
  *         description: Invalid order identifier
  *       401:
@@ -334,6 +550,23 @@ router.get(
  *     responses:
  *       200:
  *         description: Delivery assigned and order moved to InProgress
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 status:
+ *                   type: string
+ *                   enum: [Pending, InProgress, Completed]
+ *                 deliveryId:
+ *                   type: string
+ *             example:
+ *               id: 64b000000000000000000070
+ *               status: InProgress
+ *               deliveryId: 64b000000000000000000002
+ *               canAssignDelivery: false
  *       400:
  *         description: Invalid identifier or order is not Pending
  *       401:
@@ -372,6 +605,23 @@ router.patch(
  *     responses:
  *       200:
  *         description: Order completed and delivery user made available
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 status:
+ *                   type: string
+ *                   enum: [Pending, InProgress, Completed]
+ *                 completedAt:
+ *                   type: string
+ *                   format: date-time
+ *             example:
+ *               id: 64b000000000000000000070
+ *               status: Completed
+ *               completedAt: "2026-12-03T14:30:00.000Z"
  *       400:
  *         description: Invalid identifier or order is not InProgress
  *       401:
