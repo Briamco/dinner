@@ -25,7 +25,8 @@ export const listCategoriesQueryValidator = [
     .withMessage("sortBy must be name, createdAt, or updatedAt"),
   query("sortDirection")
     .optional()
-    .isIn(["asc", "desc", "ASC", "DESC"])
+    .toLowerCase()
+    .isIn(["asc", "desc"])
     .withMessage("sortDirection must be asc or desc"),
 ];
 

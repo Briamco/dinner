@@ -19,6 +19,7 @@ const swaggerOptions = {
         description: "Servidor principal",
       },
     ],
+    security: [{ bearerAuth: [] }],
     tags: [
       { name: "Health", description: "Estado del servicio" },
       { name: "Auth", description: "Autenticación, registro y recuperación" },

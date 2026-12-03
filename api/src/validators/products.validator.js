@@ -37,7 +37,8 @@ export const listProductsQueryValidator = [
     ),
   query("sortDirection")
     .optional()
-    .isIn(["asc", "desc", "ASC", "DESC"])
+    .toLowerCase()
+    .isIn(["asc", "desc"])
     .withMessage("sortDirection must be asc or desc"),
 ];
 

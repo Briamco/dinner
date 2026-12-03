@@ -27,10 +27,13 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.ADMIN));
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *       - in: query
  *         name: pageSize
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *       - in: query
  *         name: search
  *         schema:
@@ -44,6 +47,7 @@ router.use(authenticateJwt, authorizeRoles(USER_ROLES.ADMIN));
  *         name: sortBy
  *         schema:
  *           type: string
+ *           enum: [key, createdAt, updatedAt]
  *       - in: query
  *         name: sortDirection
  *         schema:

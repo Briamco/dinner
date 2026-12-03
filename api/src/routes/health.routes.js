@@ -11,6 +11,7 @@ const router = Router();
  *       - Health
  *     summary: Check API availability
  *     description: Returns the current status and active runtime environment of ApiCenar.
+ *     security: []
  *     responses:
  *       200:
  *         description: API is healthy

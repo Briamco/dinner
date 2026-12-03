@@ -7,8 +7,11 @@ import { USER_ROLES } from "../utils/constants.js";
 import {
   createAdminValidator,
   createCommerceTypeValidator,
+  listAdminsQueryValidator,
+  listClientsQueryValidator,
+  listCommerceTypesQueryValidator,
+  listCommercesQueryValidator,
   listDeliveriesQueryValidator,
-  listUsersQueryValidator,
   objectIdParamValidator,
   updateAdminValidator,
   updateCommerceTypeValidator,
@@ -99,10 +102,13 @@ router.get("/dashboard", adminController.getDashboard);
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *       - in: query
  *         name: pageSize
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *       - in: query
  *         name: search
  *         schema:
@@ -115,6 +121,7 @@ router.get("/dashboard", adminController.getDashboard);
  *         name: sortBy
  *         schema:
  *           type: string
+ *           enum: [createdAt, firstName, lastName, email, isActive]
  *       - in: query
  *         name: sortDirection
  *         schema:
@@ -130,7 +137,7 @@ router.get("/dashboard", adminController.getDashboard);
  */
 router.get(
   "/users/clients",
-  listUsersQueryValidator,
+  listClientsQueryValidator,
   validateRequest,
   adminController.getClients,
 );
@@ -149,10 +156,13 @@ router.get(
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *       - in: query
  *         name: pageSize
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *       - in: query
  *         name: search
  *         schema:
@@ -169,6 +179,7 @@ router.get(
  *         name: sortBy
  *         schema:
  *           type: string
+ *           enum: [createdAt, firstName, lastName, email, isActive]
  *       - in: query
  *         name: sortDirection
  *         schema:
@@ -203,10 +214,13 @@ router.get(
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *       - in: query
  *         name: pageSize
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *       - in: query
  *         name: search
  *         schema:
@@ -219,10 +233,12 @@ router.get(
  *         name: commerceTypeId
  *         schema:
  *           type: string
+ *           pattern: "^[a-fA-F0-9]{24}$"
  *       - in: query
  *         name: sortBy
  *         schema:
  *           type: string
+ *           enum: [createdAt, name]
  *       - in: query
  *         name: sortDirection
  *         schema:
@@ -238,7 +254,7 @@ router.get(
  */
 router.get(
   "/users/commerces",
-  listUsersQueryValidator,
+  listCommercesQueryValidator,
   validateRequest,
   adminController.getCommerces,
 );
@@ -257,10 +273,13 @@ router.get(
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *       - in: query
  *         name: pageSize
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *       - in: query
  *         name: search
  *         schema:
@@ -273,6 +292,7 @@ router.get(
  *         name: sortBy
  *         schema:
  *           type: string
+ *           enum: [createdAt, firstName, lastName, userName, email]
  *       - in: query
  *         name: sortDirection
  *         schema:
@@ -288,7 +308,7 @@ router.get(
  */
 router.get(
   "/users/admins",
-  listUsersQueryValidator,
+  listAdminsQueryValidator,
   validateRequest,
   adminController.getAdmins,
 );
@@ -474,10 +494,13 @@ router.patch(
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *       - in: query
  *         name: pageSize
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *       - in: query
  *         name: search
  *         schema:
@@ -490,6 +513,7 @@ router.patch(
  *         name: sortBy
  *         schema:
  *           type: string
+ *           enum: [name, createdAt, updatedAt]
  *       - in: query
  *         name: sortDirection
  *         schema:
@@ -505,7 +529,7 @@ router.patch(
  */
 router.get(
   "/commerce-types",
-  listUsersQueryValidator,
+  listCommerceTypesQueryValidator,
   validateRequest,
   adminController.getCommerceTypes,
 );

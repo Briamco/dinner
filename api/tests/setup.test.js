@@ -67,12 +67,68 @@ test("Swagger OpenAPI JSON y Swagger UI responden 200", async () => {
   assert.equal(specRes.status, 200);
   assert.equal(spec.openapi, "3.0.3");
   assert.ok(spec.components?.securitySchemes?.bearerAuth);
+  assert.deepEqual(spec.security, [{ bearerAuth: [] }]);
   assert.ok(spec.paths?.["/api/health"]);
+  assert.deepEqual(spec.paths["/api/health"].get.security, []);
+  assert.deepEqual(spec.paths["/api/auth/login"].post.security, []);
+  assert.deepEqual(spec.paths["/api/addresses"].get.security, [
+    { bearerAuth: [] },
+  ]);
+  const commerceTypeQueryParams =
+    spec.paths["/api/commerce-types"].get.parameters;
+  assert.deepEqual(
+    commerceTypeQueryParams.find(({ name }) => name === "sortBy").schema.enum,
+    ["name", "createdAt", "updatedAt"],
+  );
+  const adminCommerceParams =
+    spec.paths["/api/admin/users/commerces"].get.parameters;
+  assert.equal(
+    adminCommerceParams.find(({ name }) => name === "pageSize").schema.maximum,
+    100,
+  );
+  assert.match(
+    adminCommerceParams.find(({ name }) => name === "commerceTypeId").schema
+      .pattern,
+    /\{24\}/,
+  );
 
-  const uiRes = await fetch(`${baseUrl}/api/docs/`);
+  const uiRes = await fetch(`${baseUrl}/api-docs`);
   const uiHtml = await uiRes.text();
   assert.equal(uiRes.status, 200);
   assert.match(uiHtml, /Swagger UI/i);
+
+  const legacyUiRes = await fetch(`${baseUrl}/api/docs/`);
+  assert.equal(legacyUiRes.status, 200);
+  assert.match(await legacyUiRes.text(), /Swagger UI/i);
+});
+
+test("List query validators reject undocumented sort fields and malformed filters", async () => {
+  const clientToken = signAccessToken({
+    sub: "000000000000000000000001",
+    role: "Client",
+  }).token;
+  const adminToken = signAccessToken({
+    sub: "000000000000000000000002",
+    role: "Admin",
+  }).token;
+
+  const invalidCatalogSort = await fetch(
+    `${baseUrl}/api/commerce-types?sortBy=unsupported`,
+    { headers: { Authorization: `Bearer ${clientToken}` } },
+  );
+  assert.equal(invalidCatalogSort.status, 400);
+
+  const invalidAdminSort = await fetch(
+    `${baseUrl}/api/admin/users/clients?sortBy=name`,
+    { headers: { Authorization: `Bearer ${adminToken}` } },
+  );
+  assert.equal(invalidAdminSort.status, 400);
+
+  const invalidCommerceType = await fetch(
+    `${baseUrl}/api/admin/users/commerces?commerceTypeId=invalid`,
+    { headers: { Authorization: `Bearer ${adminToken}` } },
+  );
+  assert.equal(invalidCommerceType.status, 400);
 });
 
 test("GET /api/unknown-route responde 404 JSON", async () => {

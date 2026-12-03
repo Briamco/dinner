@@ -22,6 +22,7 @@ const uploadCommerceLogo = createSingleImageUpload("commerces", "logo");
  *     tags:
  *       - Auth
  *     summary: Authenticate user and issue JWT token
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -90,6 +91,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Register a new client account
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -155,6 +157,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Register a new delivery account
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -220,6 +223,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Register a new commerce user and commerce profile
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -295,6 +299,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Confirm and activate a user account using an activation token
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -336,6 +341,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Request a password reset email
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -371,6 +377,7 @@ router.post(
  *     tags:
  *       - Auth
  *     summary: Reset password using a valid reset token
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
