@@ -16,21 +16,32 @@ export const createOrderValidator = [
     .withMessage("quantity must be a positive integer"),
 ];
 
-export const listMyOrdersQueryValidator = [
-  query("page")
-    .optional()
-    .isInt({ min: 1 })
-    .withMessage("page must be a positive integer"),
-  query("pageSize")
-    .optional()
-    .isInt({ min: 1, max: 100 })
-    .withMessage("pageSize must be an integer between 1 and 100"),
-  query("status")
-    .optional()
-    .isIn(ORDER_STATUS_VALUES)
-    .withMessage("status must be a valid order status"),
-];
+function createOrderListQueryValidator() {
+  return [
+    query("page")
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage("page must be a positive integer"),
+    query("pageSize")
+      .optional()
+      .isInt({ min: 1, max: 100 })
+      .withMessage("pageSize must be an integer between 1 and 100"),
+    query("status")
+      .optional()
+      .isIn(ORDER_STATUS_VALUES)
+      .withMessage("status must be a valid order status"),
+  ];
+}
+
+export const listMyOrdersQueryValidator = createOrderListQueryValidator();
+export const listCommerceOrdersQueryValidator = createOrderListQueryValidator();
+export const listDeliveryOrdersQueryValidator = createOrderListQueryValidator();
 
 export const myOrderIdParamValidator = [
   param("id").isMongoId().withMessage("Invalid order identifier"),
 ];
+
+export const commerceOrderIdParamValidator = myOrderIdParamValidator;
+export const deliveryOrderIdParamValidator = myOrderIdParamValidator;
+export const assignDeliveryOrderIdParamValidator = myOrderIdParamValidator;
+export const completeOrderIdParamValidator = myOrderIdParamValidator;

@@ -3,8 +3,9 @@ import Commerce from "../models/commerce.model.js";
 import Configuration from "../models/configuration.model.js";
 import Order from "../models/order.model.js";
 import Product from "../models/product.model.js";
+import User from "../models/user.model.js";
 import AppError from "../utils/AppError.js";
-import { USER_ROLES } from "../utils/constants.js";
+import { ORDER_STATUSES, USER_ROLES } from "../utils/constants.js";
 import { buildPaginatedResponse, parseListQuery } from "../utils/pagination.js";
 import { isObjectId } from "../utils/validation.js";
 import {
@@ -13,12 +14,36 @@ import {
 } from "./businessRules.service.js";
 
 function resolveClientIdOrFail(reqUser) {
-  const clientId =
-    reqUser?.sub || reqUser?.id || reqUser?._id || reqUser?.userId || null;
-  if (!clientId || !isObjectId(clientId)) {
+  const clientId = resolveUserId(reqUser);
+  if (!clientId) {
     throw new AppError("Unauthorized", 401);
   }
-  return String(clientId);
+  return clientId;
+}
+
+function resolveUserId(reqUser) {
+  const userId =
+    reqUser?.sub || reqUser?.id || reqUser?._id || reqUser?.userId || null;
+  if (!userId || !isObjectId(userId)) {
+    return null;
+  }
+  return String(userId);
+}
+
+function resolveCommerceIdOrFail(reqUser) {
+  const commerceId = resolveUserId(reqUser);
+  if (!commerceId) {
+    throw new AppError("Unauthorized", 401);
+  }
+  return commerceId;
+}
+
+function resolveDeliveryIdOrFail(reqUser) {
+  const deliveryId = resolveUserId(reqUser);
+  if (!deliveryId) {
+    throw new AppError("Unauthorized", 401);
+  }
+  return deliveryId;
 }
 
 function formatCommerce(commerce) {
@@ -68,6 +93,65 @@ function formatOrderDetail(order) {
     createdAt: order.createdAt,
     updatedAt: order.updatedAt,
   };
+}
+
+function formatCommerceOrderSummary(order) {
+  return {
+    ...formatOrderSummary(order),
+    clientId: String(order.clientId),
+  };
+}
+
+function formatDeliveryOrderSummary(order) {
+  const summary = {
+    ...formatOrderSummary(order),
+    commerceId: String(order.commerceId?._id || order.commerceId),
+    clientId: String(order.clientId),
+  };
+  if (order.status === ORDER_STATUSES.IN_PROGRESS) {
+    summary.addressSnapshot = order.addressSnapshot;
+  }
+  return summary;
+}
+
+function formatDeliveryOrderDetail(order) {
+  const detail = formatOrderDetail(order);
+  if (order.status !== ORDER_STATUSES.IN_PROGRESS) {
+    delete detail.addressId;
+    delete detail.addressSnapshot;
+    delete detail.address;
+  }
+  return detail;
+}
+
+function formatCommerceOrderDetail(order) {
+  return {
+    ...formatOrderDetail(order),
+    canAssignDelivery: order.status === ORDER_STATUSES.PENDING,
+  };
+}
+
+async function listOrders(filter, query, formatItem) {
+  const { page, pageSize, skip } = parseListQuery(query, {
+    defaultSortBy: "createdAt",
+    defaultSortDirection: "desc",
+  });
+  const [orders, total] = await Promise.all([
+    Order.find(filter)
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(skip)
+      .limit(pageSize)
+      .populate("commerceId", "name logo")
+      .lean(),
+    Order.countDocuments(filter),
+  ]);
+
+  return buildPaginatedResponse({
+    items: orders.map(formatItem),
+    total,
+    page,
+    pageSize,
+  });
 }
 
 export async function createOrder(data = {}, reqUser = null) {
@@ -160,31 +244,22 @@ export async function createOrder(data = {}, reqUser = null) {
 
 export async function listMyOrders(query = {}, reqUser = null) {
   const clientId = resolveClientIdOrFail(reqUser);
-  const { page, pageSize, skip } = parseListQuery(query, {
-    defaultSortBy: "createdAt",
-    defaultSortDirection: "desc",
-  });
   const filter = { clientId };
   if (query.status) {
     filter.status = query.status;
   }
 
-  const [orders, total] = await Promise.all([
-    Order.find(filter)
-      .sort({ createdAt: -1, _id: -1 })
-      .skip(skip)
-      .limit(pageSize)
-      .populate("commerceId", "name logo")
-      .lean(),
-    Order.countDocuments(filter),
-  ]);
+  return listOrders(filter, query, formatOrderSummary);
+}
 
-  return buildPaginatedResponse({
-    items: orders.map(formatOrderSummary),
-    total,
-    page,
-    pageSize,
-  });
+export async function listCommerceOrders(query = {}, reqUser = null) {
+  const commerceUserId = resolveCommerceIdOrFail(reqUser);
+  const commerce = await Commerce.findOne({ userId: commerceUserId }, "_id").lean();
+  const filter = { commerceId: commerce?._id || null };
+  if (query.status) {
+    filter.status = query.status;
+  }
+  return listOrders(filter, query, formatCommerceOrderSummary);
 }
 
 export async function getMyOrderById(id, reqUser = null) {
@@ -201,4 +276,181 @@ export async function getMyOrderById(id, reqUser = null) {
   }
 
   return formatOrderDetail(order);
+}
+
+export async function getCommerceOrderById(id, reqUser = null) {
+  const commerceUserId = resolveCommerceIdOrFail(reqUser);
+  if (!isObjectId(id)) {
+    throw new AppError("Invalid order identifier", 400);
+  }
+
+  const commerce = await Commerce.findOne({ userId: commerceUserId }, "_id").lean();
+  const order = commerce
+    ? await Order.findOne({ _id: id, commerceId: commerce._id })
+        .populate("commerceId", "name logo")
+        .lean()
+    : null;
+  if (!order) {
+    throw new AppError("Order not found", 404);
+  }
+
+  return formatCommerceOrderDetail(order);
+}
+
+export async function assignDeliveryToOrder(id, reqUser = null) {
+  const commerceUserId = resolveCommerceIdOrFail(reqUser);
+  if (!isObjectId(id)) {
+    throw new AppError("Invalid order identifier", 400);
+  }
+
+  const commerce = await Commerce.findOne({ userId: commerceUserId }, "_id").lean();
+  const filter = commerce
+    ? { _id: id, commerceId: commerce._id }
+    : { _id: id, commerceId: null };
+  const order = await Order.findOne(filter);
+  if (!order) {
+    throw new AppError("Order not found", 404);
+  }
+  if (order.status !== ORDER_STATUSES.PENDING) {
+    throw new AppError("Only Pending orders can be assigned to delivery", 400);
+  }
+
+  const activeDeliveryIds = await Order.distinct("deliveryId", {
+    status: ORDER_STATUSES.IN_PROGRESS,
+    deliveryId: { $ne: null },
+  });
+  const unavailableCandidates = new Set(activeDeliveryIds.map(String));
+  let delivery = null;
+
+  while (true) {
+    const candidate = await User.findOne({
+      _id: { $nin: [...unavailableCandidates] },
+      role: USER_ROLES.DELIVERY,
+      isActive: true,
+      isAvailable: true,
+    })
+      .sort({ _id: 1 })
+      .select("_id")
+      .lean();
+    if (!candidate) {
+      throw new AppError("No delivery available", 409);
+    }
+
+    unavailableCandidates.add(String(candidate._id));
+    delivery = await User.findOneAndUpdate(
+      {
+        _id: candidate._id,
+        role: USER_ROLES.DELIVERY,
+        isActive: true,
+        isAvailable: true,
+      },
+      { $set: { isAvailable: false } },
+      { new: true, projection: { _id: 1 } },
+    );
+    if (delivery) {
+      break;
+    }
+  }
+
+  let assignedOrder = null;
+  try {
+    assignedOrder = await Order.findOneAndUpdate(
+      {
+        _id: id,
+        commerceId: commerce?._id || null,
+        status: ORDER_STATUSES.PENDING,
+      },
+      {
+        $set: {
+          deliveryId: delivery._id,
+          status: ORDER_STATUSES.IN_PROGRESS,
+          assignedAt: new Date(),
+        },
+      },
+      { new: true },
+    ).populate("commerceId", "name logo");
+    if (!assignedOrder) {
+      const currentOrder = await Order.findOne(filter).select("status").lean();
+      if (!currentOrder) {
+        throw new AppError("Order not found", 404);
+      }
+      throw new AppError("Only Pending orders can be assigned to delivery", 400);
+    }
+    return formatCommerceOrderDetail(assignedOrder);
+  } finally {
+    if (!assignedOrder) {
+      const activeAssignment = await Order.exists({
+        deliveryId: delivery._id,
+        status: ORDER_STATUSES.IN_PROGRESS,
+      });
+      if (!activeAssignment) {
+        await User.updateOne(
+          { _id: delivery._id, isAvailable: false },
+          { $set: { isAvailable: true } },
+        );
+      }
+    }
+  }
+}
+
+export async function listDeliveryOrders(query = {}, reqUser = null) {
+  const deliveryId = resolveDeliveryIdOrFail(reqUser);
+  const filter = { deliveryId };
+  if (query.status) {
+    filter.status = query.status;
+  }
+  return listOrders(filter, query, formatDeliveryOrderSummary);
+}
+
+export async function getDeliveryOrderById(id, reqUser = null) {
+  const deliveryId = resolveDeliveryIdOrFail(reqUser);
+  if (!isObjectId(id)) {
+    throw new AppError("Invalid order identifier", 400);
+  }
+
+  const order = await Order.findOne({ _id: id, deliveryId })
+    .populate("commerceId", "name logo")
+    .lean();
+  if (!order) {
+    throw new AppError("Order not found", 404);
+  }
+
+  return formatDeliveryOrderDetail(order);
+}
+
+export async function completeOrder(id, reqUser = null) {
+  const deliveryId = resolveDeliveryIdOrFail(reqUser);
+  if (!isObjectId(id)) {
+    throw new AppError("Invalid order identifier", 400);
+  }
+
+  const filter = { _id: id, deliveryId };
+  const order = await Order.findOne(filter);
+  if (!order) {
+    throw new AppError("Order not found", 404);
+  }
+  if (order.status !== ORDER_STATUSES.IN_PROGRESS) {
+    throw new AppError("Only InProgress orders can be completed", 400);
+  }
+
+  const completedOrder = await Order.findOneAndUpdate(
+    { ...filter, status: ORDER_STATUSES.IN_PROGRESS },
+    {
+      $set: {
+        status: ORDER_STATUSES.COMPLETED,
+        completedAt: new Date(),
+      },
+    },
+    { new: true },
+  );
+  if (!completedOrder) {
+    throw new AppError("Only InProgress orders can be completed", 400);
+  }
+
+  await User.updateOne(
+    { _id: deliveryId, role: USER_ROLES.DELIVERY },
+    { $set: { isAvailable: true } },
+  );
+
+  return formatDeliveryOrderDetail(completedOrder);
 }
