@@ -9,16 +9,31 @@ const tempUploadsDir = mkdtempSync(path.join(tmpdir(), "apicenar-orders-"));
 process.env.UPLOADS_DIR = tempUploadsDir;
 process.env.MAIL_MODE = "mock";
 
-const { connectDatabase, disconnectDatabase } = await import(
-  "../src/config/database.js"
-);
+const {
+  connectDatabase,
+  currentDbConfig,
+  disconnectDatabase,
+  mongoose,
+} = await import("../src/config/database.js");
 const { default: models } = await import("../src/models/index.js");
-const { Address, Category, Commerce, CommerceType, Order, Product, Role, User } =
-  models;
+const {
+  Address,
+  Category,
+  Commerce,
+  CommerceType,
+  Configuration,
+  Order,
+  Product,
+  Role,
+  User,
+} = models;
 const { seedDatabase } = await import("../src/services/seeder.service.js");
 const { USER_ROLES } = await import("../src/utils/constants.js");
 const { signAccessToken } = await import("../src/utils/jwt.js");
 const { default: app } = await import("../src/app.js");
+
+const isolatedMongoUrl = new URL(currentDbConfig.uri);
+isolatedMongoUrl.pathname = `/apicenar_orders_test_${process.pid}_${Date.now()}`;
 
 let server;
 let baseUrl;
@@ -28,6 +43,7 @@ let commerceOwner;
 let secondCommerceOwner;
 let busyDelivery;
 let availableDelivery;
+let inactiveDelivery;
 let clientToken;
 let otherClientToken;
 let adminToken;
@@ -42,6 +58,7 @@ let inactiveProduct;
 let productFromOtherCommerce;
 let busyOrderId;
 let clientOrderId;
+let secondClientOrderId;
 const createdUserIds = [];
 const createdCommerceTypeIds = [];
 const createdCommerceIds = [];
@@ -51,7 +68,7 @@ const createdAddressIds = [];
 const createdOrderIds = [];
 
 before(async () => {
-  await connectDatabase();
+  await connectDatabase(isolatedMongoUrl.toString());
   await seedDatabase();
 
   const [clientRole, commerceRole, deliveryRole] = await Promise.all([
@@ -67,6 +84,7 @@ before(async () => {
     secondCommerceOwner,
     busyDelivery,
     availableDelivery,
+    inactiveDelivery,
   ] = await User.create([
     {
       userName: `order_client_${suffix}`,
@@ -118,6 +136,15 @@ before(async () => {
       isActive: true,
       isAvailable: true,
     },
+    {
+      userName: `order_delivery_inactive_${suffix}`,
+      email: `order_delivery_inactive_${suffix}@test.local`,
+      password: "Password123!",
+      roleId: deliveryRole._id,
+      role: USER_ROLES.DELIVERY,
+      isActive: false,
+      isAvailable: true,
+    },
   ]);
   createdUserIds.push(
     client._id,
@@ -126,6 +153,7 @@ before(async () => {
     secondCommerceOwner._id,
     busyDelivery._id,
     availableDelivery._id,
+    inactiveDelivery._id,
   );
 
   const commerceType = await CommerceType.create({
@@ -311,19 +339,36 @@ after(async () => {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
   }
+  if (mongoose.connection.readyState === 1) {
+    await mongoose.connection.dropDatabase();
+  }
   await disconnectDatabase();
   rmSync(tempUploadsDir, { recursive: true, force: true });
 });
 
 test("Orders endpoints require JWT and the Client role", async () => {
-  for (const [endpoint, method] of [
+  const protectedEndpoints = [
     ["/api/orders", "POST"],
     ["/api/orders/my-orders", "GET"],
-  ]) {
+    ["/api/orders/commerce", "GET"],
+    ["/api/orders/delivery", "GET"],
+    [`/api/orders/my-orders/${busyOrderId}`, "GET"],
+    [`/api/orders/commerce/${busyOrderId}`, "GET"],
+    [`/api/orders/delivery/${busyOrderId}`, "GET"],
+    [`/api/orders/${busyOrderId}/assign-delivery`, "PATCH"],
+    [`/api/orders/${busyOrderId}/complete`, "PATCH"],
+  ];
+  for (const [endpoint, method] of protectedEndpoints) {
     assert.equal(
       (await fetch(`${baseUrl}${endpoint}`, { method })).status,
       401,
     );
+  }
+
+  for (const [endpoint, method] of [
+    ["/api/orders", "POST"],
+    ["/api/orders/my-orders", "GET"],
+  ]) {
     for (const token of [adminToken, commerceToken, busyDeliveryToken]) {
       assert.equal(
         (
@@ -384,6 +429,23 @@ test("Clients can create orders with current prices and immutable snapshots", as
   });
   assert.equal(invalid.status, 400);
 
+  const emptyItems = await fetch(`${baseUrl}/api/orders`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ ...body, items: [] }),
+  });
+  assert.equal(emptyItems.status, 400);
+
+  const negativeQuantity = await fetch(`${baseUrl}/api/orders`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      ...body,
+      items: [{ ...body.items[0], quantity: -1 }],
+    }),
+  });
+  assert.equal(negativeQuantity.status, 400);
+
   const missingAddress = await fetch(`${baseUrl}/api/orders`, {
     method: "POST",
     headers,
@@ -438,10 +500,11 @@ test("Clients can create orders with current prices and immutable snapshots", as
   assert.equal(createdResponse.status, 201);
   assert.equal(created.status, "Pending");
   assert.equal(created.subtotal, 20.3);
-  assert.ok(created.itbisPercentage >= 0 && created.itbisPercentage <= 100);
+  const configuredItbisRate = await Configuration.getItbisRate();
+  assert.equal(created.itbisPercentage, configuredItbisRate);
   const expectedItbisAmount =
     Math.round(
-      (20.3 * (created.itbisPercentage / 100) + Number.EPSILON) * 100,
+      (20.3 * (configuredItbisRate / 100) + Number.EPSILON) * 100,
     ) / 100;
   assert.equal(created.itbisAmount, expectedItbisAmount);
   assert.equal(created.total, 20.3 + expectedItbisAmount);
@@ -466,6 +529,19 @@ test("Clients can create orders with current prices and immutable snapshots", as
   assert.equal(detail.addressSnapshot.street, "1 Main Street");
   assert.equal(detail.items[0].name, product.name);
   assert.equal(detail.items[0].unitPrice, 10.15);
+
+  const secondResponse = await fetch(`${baseUrl}/api/orders`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      addressId: String(address._id),
+      items: [{ productId: String(product._id), quantity: 1 }],
+    }),
+  });
+  const secondOrder = await secondResponse.json();
+  assert.equal(secondResponse.status, 201);
+  secondClientOrderId = secondOrder.id;
+  createdOrderIds.push(secondOrder.id);
 });
 
 test("Clients can list only their orders and get owned order details", async () => {
@@ -476,11 +552,25 @@ test("Clients can list only their orders and get owned order details", async () 
   );
   const result = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(result.pagination.total, 1);
+  assert.equal(result.pagination.total, 2);
   assert.equal(result.items.length, 1);
-  assert.equal(result.items[0].itemsCount, 2);
+  assert.equal(result.items[0].id, secondClientOrderId);
+  assert.equal(result.items[0].status, "Pending");
+  assert.equal(result.items[0].itemsCount, 1);
+  assert.equal(typeof result.items[0].total, "number");
+  assert.ok(Number.isFinite(Date.parse(result.items[0].createdAt)));
   assert.equal(result.items[0].commerce.name.startsWith("Order Shop"), true);
   assert.equal(result.items[0].commerce.logo, "/uploads/commerces/order-shop.png");
+
+  const secondPageResponse = await fetch(
+    `${baseUrl}/api/orders/my-orders?page=2&pageSize=1&status=Pending`,
+    { headers },
+  );
+  const secondPage = await secondPageResponse.json();
+  assert.equal(secondPageResponse.status, 200);
+  assert.equal(secondPage.pagination.page, 2);
+  assert.equal(secondPage.items[0].id, clientOrderId);
+  assert.equal(secondPage.items[0].itemsCount, 2);
 
   const otherResponse = await fetch(`${baseUrl}/api/orders/my-orders`, {
     headers: { Authorization: `Bearer ${otherClientToken}` },
@@ -530,8 +620,14 @@ test("Commerce can assign an available delivery and Delivery can complete orders
   );
   const listResult = await listResponse.json();
   assert.equal(listResponse.status, 200);
-  assert.equal(listResult.pagination.total, 1);
+  assert.equal(listResult.pagination.total, 2);
   assert.equal(listResult.items[0].status, "Pending");
+  assert.equal(listResult.items[0].id, secondClientOrderId);
+  assert.equal(listResult.items[1].id, clientOrderId);
+  assert.ok(
+    Date.parse(listResult.items[0].createdAt) >=
+      Date.parse(listResult.items[1].createdAt),
+  );
 
   const detailResponse = await fetch(
     `${baseUrl}/api/orders/commerce/${pendingOrderId}`,
@@ -557,33 +653,29 @@ test("Commerce can assign an available delivery and Delivery can complete orders
     ).status,
     404,
   );
-
-  const clientHeaders = {
-    Authorization: `Bearer ${clientToken}`,
-    "Content-Type": "application/json",
-  };
-  const pendingResponse = await fetch(`${baseUrl}/api/orders`, {
-    method: "POST",
-    headers: clientHeaders,
-    body: JSON.stringify({
-      addressId: String(address._id),
-      items: [{ productId: String(product._id), quantity: 1 }],
-    }),
-  });
-  const pendingOrder = await pendingResponse.json();
-  assert.equal(pendingResponse.status, 201);
-  createdOrderIds.push(pendingOrder.id);
+  assert.equal(
+    (
+      await fetch(
+        `${baseUrl}/api/orders/${pendingOrderId}/assign-delivery`,
+        {
+          method: "PATCH",
+          headers: { Authorization: `Bearer ${secondCommerceToken}` },
+        },
+      )
+    ).status,
+    404,
+  );
 
   await User.updateOne(
     { _id: availableDelivery._id },
     { $set: { isAvailable: false } },
   );
   const unavailableResponse = await fetch(
-    `${baseUrl}/api/orders/${pendingOrder.id}/assign-delivery`,
+    `${baseUrl}/api/orders/${secondClientOrderId}/assign-delivery`,
     { method: "PATCH", headers: commerceHeaders },
   );
   assert.equal(unavailableResponse.status, 409);
-  const unchangedOrder = await Order.findById(pendingOrder.id).lean();
+  const unchangedOrder = await Order.findById(secondClientOrderId).lean();
   assert.equal(unchangedOrder.status, "Pending");
   assert.equal(unchangedOrder.deliveryId, null);
   await User.updateOne(
@@ -607,6 +699,15 @@ test("Commerce can assign an available delivery and Delivery can complete orders
   assert.equal(assignedOrder.deliveryId, String(availableDelivery._id));
   assert.equal(assignedOrder.canAssignDelivery, false);
   assert.equal((await User.findById(availableDelivery._id)).isAvailable, false);
+  assert.equal(
+    (
+      await fetch(
+        `${baseUrl}/api/orders/${pendingOrderId}/assign-delivery`,
+        { method: "PATCH", headers: commerceHeaders },
+      )
+    ).status,
+    400,
+  );
 
   const deliveryHeaders = { Authorization: `Bearer ${availableDeliveryToken}` };
   const deliveryListResponse = await fetch(
@@ -615,6 +716,7 @@ test("Commerce can assign an available delivery and Delivery can complete orders
   );
   const deliveryList = await deliveryListResponse.json();
   assert.equal(deliveryListResponse.status, 200);
+  assert.equal(deliveryList.pagination.total, 1);
   const listedOrder = deliveryList.items.find((item) => item.id === pendingOrderId);
   assert.ok(listedOrder);
   assert.equal(listedOrder.addressSnapshot.street, "1 Main Street");
@@ -643,6 +745,15 @@ test("Commerce can assign an available delivery and Delivery can complete orders
     ).status,
     400,
   );
+  assert.equal(
+    (
+      await fetch(`${baseUrl}/api/orders/${pendingOrderId}/complete`, {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${busyDeliveryToken}` },
+      })
+    ).status,
+    404,
+  );
 
   const completeResponse = await fetch(
     `${baseUrl}/api/orders/${pendingOrderId}/complete`,
@@ -669,7 +780,8 @@ test("Commerce can assign an available delivery and Delivery can complete orders
     `${baseUrl}/api/orders/delivery?status=Completed`,
     { headers: deliveryHeaders },
   );
-  const completedList = await completedListResponse.json();
+  let completedList = await completedListResponse.json();
+  assert.equal(completedList.pagination.total, 1);
   assert.equal(completedList.items[0].id, pendingOrderId);
   assert.equal(Object.hasOwn(completedList.items[0], "addressSnapshot"), false);
 
@@ -691,6 +803,32 @@ test("Commerce can assign an available delivery and Delivery can complete orders
     (await commerceCompletedDetail.json()).canAssignDelivery,
     false,
   );
+
+  const reassignResponse = await fetch(
+    `${baseUrl}/api/orders/${secondClientOrderId}/assign-delivery`,
+    { method: "PATCH", headers: commerceHeaders },
+  );
+  const reassignedOrder = await reassignResponse.json();
+  assert.equal(reassignResponse.status, 200);
+  assert.equal(reassignedOrder.status, "InProgress");
+  assert.equal(reassignedOrder.deliveryId, String(availableDelivery._id));
+  assert.equal((await User.findById(availableDelivery._id)).isAvailable, false);
+
+  const secondCompleteResponse = await fetch(
+    `${baseUrl}/api/orders/${secondClientOrderId}/complete`,
+    { method: "PATCH", headers: deliveryHeaders },
+  );
+  assert.equal(secondCompleteResponse.status, 200);
+  assert.equal((await User.findById(availableDelivery._id)).isAvailable, true);
+
+  const allCompletedResponse = await fetch(
+    `${baseUrl}/api/orders/delivery?status=Completed&page=1&pageSize=1`,
+    { headers: deliveryHeaders },
+  );
+  completedList = await allCompletedResponse.json();
+  assert.equal(completedList.pagination.total, 2);
+  assert.equal(completedList.items[0].id, secondClientOrderId);
+  assert.equal(completedList.items.length, 1);
 });
 
 test("Swagger /api/docs.json includes Client Orders routes", async () => {
