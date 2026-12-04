@@ -1,3 +1,4 @@
+import { ORDER_STATUS_LABELS } from "./constants.js";
 import { round2 } from "./validation.js";
 
 const currencyFormatter = new Intl.NumberFormat("en-US", {
@@ -6,6 +7,9 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
 });
 
 const BADGE_CLASSES = {
+  Pending: "badge-info",
+  InProgress: "badge-amber",
+  Completed: "badge-success",
   Activo: "badge-success",
   Activa: "badge-success",
   Inactivo: "badge-muted",
@@ -94,4 +98,8 @@ export function registerHbsHelpers(hbs) {
     const text = String(value).trim();
     return text ? text : fallback;
   });
+
+  hbs.registerHelper("statusLabel", (status) =>
+    ORDER_STATUS_LABELS[status] || status || "",
+  );
 }

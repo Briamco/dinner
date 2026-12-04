@@ -1,0 +1,15 @@
+<section class="client-shell narrow-content"><div
+    class="form-panel text-center"
+  ><div class="confirm-icon">!</div><h1 class="page-title">¿Eliminar esta
+      dirección?</h1><p class="mt-3 text-sm leading-6 text-slate-600">Se
+      eliminará
+      <strong>{{address.label}}</strong>
+      y ya no estará disponible para futuros pedidos.</p><div
+      class="form-actions mt-6 justify-center"
+    ><a href="/client/addresses" class="button-secondary">Cancelar</a><form
+        method="POST"
+        action="/client/addresses/{{address._id}}/delete"
+      ><button
+          class="button-danger"
+          type="submit"
+        >Aceptar</button></form></div></div></section>

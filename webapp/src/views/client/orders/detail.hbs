@@ -1,0 +1,27 @@
+<section class="client-shell narrow-content">
+  <div class="page-heading"><div><a
+        href="/client/orders"
+        class="text-link text-sm"
+      >&#8592; Volver a mis pedidos</a><h1 class="page-title mt-3">Detalle del
+        pedido</h1></div><span
+      class="badge {{statusBadgeClass order.status}}"
+    >{{statusLabel order.status}}</span></div>
+  <div class="section-card order-detail-head"><img
+      src="{{order.commerceId.logo}}"
+      alt=""
+      data-fallback="/images/appcenar.svg"
+    /><div><h2>{{order.commerceId.name}}</h2><p>{{formatDateTime
+          order.createdAt
+        }}</p></div></div>
+  <div class="section-card mt-4"><div
+      class="section-label"
+    >Productos</div>{{#each order.items}}<div class="detail-item"><img
+          src="{{image}}"
+          alt=""
+          data-fallback="/images/appcenar.svg"
+        /><span><strong>{{name}}</strong><small>{{quantity}}
+            unidad</small></span><strong>{{formatCurrency
+            lineTotal
+          }}</strong></div>{{/each}}<div class="detail-total"><span
+      >Total</span><strong>{{formatCurrency order.total}}</strong></div></div>
+</section>

@@ -1,0 +1,14 @@
+<section class="client-shell">
+  <div class="page-heading"><div><a href="/client" class="text-link text-sm">&#8592; Volver al inicio</a><h1 class="page-title mt-3">Mi perfil</h1><p class="mt-2 text-sm text-slate-600">Mantén tus datos actualizados para recibir tus pedidos.</p></div></div>
+  {{> form_errors}}
+  <form method="POST" action="/client/profile" enctype="multipart/form-data" class="form-panel">
+    <div class="profile-avatar"><img src="{{profile.profileImage}}" alt="" data-fallback="/images/appcenar.svg" /></div>
+    <div class="form-grid">
+      <div><label class="field-label" for="firstName">Nombre</label><input class="field" id="firstName" name="firstName" value="{{profile.firstName}}" required /></div>
+      <div><label class="field-label" for="lastName">Apellido</label><input class="field" id="lastName" name="lastName" value="{{profile.lastName}}" required /></div>
+      <div><label class="field-label" for="phone">Teléfono</label><input class="field" id="phone" name="phone" value="{{profile.phone}}" required /></div>
+      <div><label class="field-label" for="profileImage">Foto de perfil <span class="font-normal text-slate-500">(opcional)</span></label><label class="file-dropzone" for="profileImage"><input id="profileImage" name="profileImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" /><span class="file-dropzone-icon" aria-hidden="true"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l1.5-2h7L17 7h3v12H4V7Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="file-dropzone-copy"><strong>Arrastra tu foto aquí</strong><small>o haz clic para seleccionar una imagen</small></span><img class="file-preview" alt="Vista previa de la foto de perfil" hidden /></label></div>
+    </div>
+    <div class="form-actions"><a href="/client" class="button-secondary">Cancelar</a><button class="button-primary" type="submit">Guardar cambios</button></div>
+  </form>
+</section>
