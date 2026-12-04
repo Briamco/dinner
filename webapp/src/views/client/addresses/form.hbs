@@ -1,0 +1,9 @@
+<section class="client-shell narrow-content">
+    <div class="page-heading"><div>
+        <a href="/client/addresses" class="text-link text-sm">&#8592; Volver a mis direcciones</a
+        ><h1 class="page-title mt-3">{{formTitle}}</h1></div></div>{{> form_errors}}
+        <form method="POST" action="{{formAction}}" class="form-panel">
+            <div>
+                <label class="field-label" for="label">Nombre de la dirección</label>
+                <input class="field" id="label" name="label" value="{{form.label}}" placeholder="Casa, oficina..." required />
+                </div><div class="mt-5"><label class="field-label" for="description">Descripción</label><textarea class="field" id="description" name="description" rows="4" placeholder="Calle, sector, referencia..." required>{{form.description}}</textarea></div><div class="form-actions mt-6"><a href="/client/addresses" class="button-secondary">Cancelar</a><button type="submit" class="button-primary">{{submitLabel}}</button></div></form></section>

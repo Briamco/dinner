@@ -144,14 +144,183 @@ class ClientController extends BaseController {
         req.session.user,
         cart,
       );
+      return res.status(400).render("client/checkout", {
+        title: "Confirmar pedido · AppCenar",
+        ...data,
+        cart,
+        errors: validationErrors,
+      });
+    }
+  };
+
+  profile = async (req, res, next) => {
+    try {
+      return res.render("client/profile", {
+        title: "Mi perfil · AppCenar",
+        profile: await clientService.getProfile(req.session.user),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  updateProfile = async (req, res, next) => {
+    try {
+      await clientService.updateProfile(req.session.user, req.body, req.file);
+      this.setFlash(req, {
+        message: "Tu perfil fue actualizado correctamente.",
+      });
+      return res.redirect("/client/profile");
+    } catch (error) {
       return res
         .status(400)
-        .render("client/checkout", {
-          title: "Confirmar pedido · AppCenar",
-          ...data,
-          cart,
-          errors: validationErrors,
+        .render("client/profile", {
+          title: "Mi perfil · AppCenar",
+          profile: { ...req.body, profileImage: req.session.user.profileImage },
+          errors: this.extractValidationErrors(error) || [error.message],
         });
+    }
+  };
+
+  orders = async (req, res, next) => {
+    try {
+      return res.render("client/orders/index", {
+        title: "Mis pedidos · AppCenar",
+        orders: await clientService.listOrders(req.session.user),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  orderDetail = async (req, res, next) => {
+    try {
+      return res.render("client/orders/detail", {
+        title: "Detalle del pedido · AppCenar",
+        order: await clientService.getOrder(
+          req.session.user,
+          req.params.orderId,
+        ),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  addresses = async (req, res, next) => {
+    try {
+      return res.render("client/addresses/index", {
+        title: "Mis direcciones · AppCenar",
+        addresses: await clientService.listAddresses(req.session.user),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  newAddress = (_req, res) =>
+    res.render("client/addresses/form", {
+      title: "Nueva dirección · AppCenar",
+      formTitle: "Nueva dirección",
+      submitLabel: "Crear dirección",
+      formAction: "/client/addresses",
+    });
+
+  createAddress = async (req, res, next) => {
+    try {
+      await clientService.createAddress(req.session.user, req.body);
+      this.setFlash(req, { message: "Dirección creada correctamente." });
+      return res.redirect("/client/addresses");
+    } catch (error) {
+      return res
+        .status(400)
+        .render("client/addresses/form", {
+          title: "Nueva dirección · AppCenar",
+          formTitle: "Nueva dirección",
+          submitLabel: "Crear dirección",
+          formAction: "/client/addresses",
+          form: req.body,
+          errors: this.extractValidationErrors(error) || [error.message],
+        });
+    }
+  };
+
+  editAddress = async (req, res, next) => {
+    try {
+      return res.render("client/addresses/form", {
+        title: "Editar dirección · AppCenar",
+        formTitle: "Editar dirección",
+        submitLabel: "Guardar cambios",
+        formAction: `/client/addresses/${req.params.addressId}`,
+        form: await clientService.getAddress(
+          req.session.user,
+          req.params.addressId,
+        ),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  updateAddress = async (req, res, next) => {
+    try {
+      await clientService.updateAddress(
+        req.session.user,
+        req.params.addressId,
+        req.body,
+      );
+      this.setFlash(req, { message: "Dirección actualizada correctamente." });
+      return res.redirect("/client/addresses");
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  confirmDeleteAddress = async (req, res, next) => {
+    try {
+      return res.render("client/addresses/delete", {
+        title: "Eliminar dirección · AppCenar",
+        address: await clientService.getAddress(
+          req.session.user,
+          req.params.addressId,
+        ),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  deleteAddress = async (req, res, next) => {
+    try {
+      await clientService.deleteAddress(req.session.user, req.params.addressId);
+      this.setFlash(req, { message: "Dirección eliminada." });
+      return res.redirect("/client/addresses");
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  favorites = async (req, res, next) => {
+    try {
+      return res.render("client/favorites/index", {
+        title: "Mis favoritos · AppCenar",
+        favorites: await clientService.listFavorites(req.session.user),
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  removeFavorite = async (req, res, next) => {
+    try {
+      await clientService.removeFavorite(
+        req.session.user,
+        req.params.commerceId,
+      );
+      this.setFlash(req, { message: "Comercio removido de favoritos." });
+      return res.redirect("/client/favorites");
+    } catch (error) {
+      return next(error);
     }
   };
 

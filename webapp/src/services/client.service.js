@@ -6,7 +6,9 @@ import Configuration from "../models/configuration.model.js";
 import Favorite from "../models/favorite.model.js";
 import Order from "../models/order.model.js";
 import Product from "../models/product.model.js";
+import User from "../models/user.model.js";
 import AppError from "../utils/AppError.js";
+import { toWebUploadPath } from "../middlewares/upload.js";
 import { ORDER_STATUSES, USER_ROLES } from "../utils/constants.js";
 import { isObjectId } from "../utils/validation.js";
 import {
@@ -208,4 +210,77 @@ export async function getProductForCart(productId, commerceId) {
   }).lean();
   if (!product) throw new AppError("Producto no disponible.", 404);
   return product;
+}
+
+export async function getProfile(user) {
+  const profile = await User.findById(clientId(user)).lean();
+  if (!profile) throw new AppError("Cliente no encontrado.", 404);
+  return profile;
+}
+
+export async function updateProfile(user, data, image) {
+  const update = {
+    firstName: data.firstName,
+    lastName: data.lastName,
+    phone: data.phone,
+  };
+  if (image) update.profileImage = toWebUploadPath("profiles", image.filename);
+  return User.findByIdAndUpdate(clientId(user), update, { new: true, runValidators: true }).lean();
+}
+
+export async function listOrders(user) {
+  return Order.find({ clientId: clientId(user) })
+    .populate("commerceId", "name logo")
+    .sort({ createdAt: -1 })
+    .lean();
+}
+
+export async function getOrder(user, orderId) {
+  if (!isObjectId(orderId)) throw new AppError("Pedido no encontrado.", 404);
+  const order = await Order.findOne({ _id: orderId, clientId: clientId(user) })
+    .populate("commerceId", "name logo")
+    .lean();
+  if (!order) throw new AppError("Pedido no encontrado.", 404);
+  return order;
+}
+
+export async function listAddresses(user) {
+  return Address.find({ clientId: clientId(user) }).sort({ createdAt: -1 }).lean();
+}
+
+export async function getAddress(user, addressId) {
+  if (!isObjectId(addressId)) throw new AppError("Dirección no encontrada.", 404);
+  const address = await Address.findOne({ _id: addressId, clientId: clientId(user) }).lean();
+  if (!address) throw new AppError("Dirección no encontrada.", 404);
+  return address;
+}
+
+export async function createAddress(user, data) {
+  return Address.create({ clientId: clientId(user), label: data.label, description: data.description });
+}
+
+export async function updateAddress(user, addressId, data) {
+  const address = await Address.findOneAndUpdate(
+    { _id: addressId, clientId: clientId(user) },
+    { label: data.label, description: data.description },
+    { new: true, runValidators: true },
+  ).lean();
+  if (!address) throw new AppError("Dirección no encontrada.", 404);
+  return address;
+}
+
+export async function deleteAddress(user, addressId) {
+  const result = await Address.deleteOne({ _id: addressId, clientId: clientId(user) });
+  if (!result.deletedCount) throw new AppError("Dirección no encontrada.", 404);
+}
+
+export async function listFavorites(user) {
+  return Favorite.find({ clientId: clientId(user) })
+    .populate({ path: "commerceId", select: "name description logo" })
+    .sort({ createdAt: -1 })
+    .lean();
+}
+
+export async function removeFavorite(user, commerceId) {
+  await Favorite.deleteOne({ clientId: clientId(user), commerceId });
 }
