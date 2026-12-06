@@ -1,0 +1,16 @@
+<section class="client-shell">
+  <div class="page-heading">
+    <div><span class="home-section-kicker">Panel del comercio</span><h1 class="page-title">Pedidos recientes</h1><p class="mt-1 text-sm text-slate-600">Gestiona tus pedidos y prepara cada entrega.</p></div>
+    <a href="/commerce/profile" class="button-secondary">Mi perfil</a>
+  </div>
+  <div class="order-list">
+    {{#each orders}}
+      <a href="/commerce/orders/{{_id}}" class="order-card">
+        <img src="{{../commerce.logo}}" alt="Logo de {{../commerce.name}}" data-fallback="/images/appcenar.svg" />
+        <div class="order-card-main"><div class="order-meta"><span class="badge {{statusBadgeClass status}}">{{statusLabel status}}</span><span>·</span><span>{{formatDateTime createdAt}}</span></div><strong>{{../commerce.name}}</strong><small>{{items.length}} productos · {{formatCurrency total}}</small></div><span class="order-arrow">›</span>
+      </a>
+    {{else}}
+      <div class="empty-state">Aún no has recibido pedidos.</div>
+    {{/each}}
+  </div>
+</section>

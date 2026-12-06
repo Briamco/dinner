@@ -1,0 +1,30 @@
+<section class="client-shell"><div class="page-heading"><div><span
+        class="home-section-kicker"
+      >Catálogo</span><h1 class="page-title">Productos</h1></div><a
+      href="/commerce/products/new"
+      class="button-primary"
+    >+ Nuevo producto</a></div>{{#if products.length}}<div
+      class="table-panel"
+    ><table class="data-table"><thead><tr><th>Producto</th><th
+            >Descripción</th><th>Categoría</th><th>Precio</th><th
+              class="text-right"
+            >Acciones</th></tr></thead><tbody>{{#each products}}<tr><td><div
+                  class="flex items-center gap-3"
+                ><img
+                    src="{{image}}"
+                    alt="{{name}}"
+                    class="h-12 w-12 rounded-xl object-cover"
+                  /><strong>{{name}}</strong></div></td><td
+              >{{description}}</td><td>{{categoryId.name}}</td><td
+                class="font-bold"
+              >{{formatCurrency price}}</td><td class="text-right"><div
+                  class="inline-flex gap-2"
+                ><a
+                    class="button-secondary min-h-9 px-3 py-1 text-xs"
+                    href="/commerce/products/{{_id}}/edit"
+                  >Editar</a><a
+                    class="button-danger min-h-9 px-3 py-1 text-xs"
+                    href="/commerce/products/{{_id}}/delete"
+                  >Eliminar</a></div></td></tr>{{/each}}</tbody></table></div>{{else}}<div
+      class="empty-state"
+    >Agrega productos para comenzar a recibir pedidos.</div>{{/if}}</section>
