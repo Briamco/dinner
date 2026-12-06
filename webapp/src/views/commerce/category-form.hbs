@@ -1,0 +1,37 @@
+<section class="narrow-content">
+	<div class="form-panel">
+		<h1 class="page-title">
+			{{#if isEdit}}Editar categoría{{else}}Nueva categoría{{/if}}
+		</h1>
+		<p class="mt-1 text-sm text-slate-600">
+			Organiza tus productos para que sean fáciles de descubrir.
+		</p>
+		{{> form_errors}}
+		<form method="POST" action="{{formAction}}" class="mt-6 space-y-4">
+			<div>
+				<label class="field-label" for="name">Nombre</label>
+				<input
+					class="field"
+					id="name"
+					name="name"
+					value="{{category.name}}"
+					required
+				/>
+			</div>
+			<div>
+				<label class="field-label" for="description">Descripción</label>
+				<textarea
+					class="field"
+					id="description"
+					name="description"
+					rows="4"
+					required
+				>{{category.description}}</textarea>
+			</div>
+			<div class="form-actions">
+				<a href="/commerce/categories" class="button-secondary">Volver</a>
+				<button class="button-primary">Guardar categoría</button>
+			</div>
+		</form>
+	</div>
+</section>

@@ -263,7 +263,20 @@ class ClientController extends BaseController {
   };
 
   updateAddress = async (req, res, next) => {
+    const renderEditErrors = (errors) =>
+      res.status(400).render("client/addresses/form", {
+        title: "Editar dirección · AppCenar",
+        formTitle: "Editar dirección",
+        submitLabel: "Guardar cambios",
+        formAction: `/client/addresses/${req.params.addressId}`,
+        form: req.body,
+        errors,
+      });
+
     try {
+      if (req.validationErrors?.length) {
+        return renderEditErrors(req.validationErrors);
+      }
       await clientService.updateAddress(
         req.session.user,
         req.params.addressId,
@@ -272,6 +285,10 @@ class ClientController extends BaseController {
       this.setFlash(req, { message: "Dirección actualizada correctamente." });
       return res.redirect("/client/addresses");
     } catch (error) {
+      const errors = this.extractValidationErrors(error);
+      if (errors) {
+        return renderEditErrors(errors);
+      }
       return next(error);
     }
   };

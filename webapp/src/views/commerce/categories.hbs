@@ -1,0 +1,23 @@
+<section class="client-shell"><div class="page-heading"><div><span
+        class="home-section-kicker"
+      >Catálogo</span><h1 class="page-title">Categorías</h1></div><a
+      href="/commerce/categories/new"
+      class="button-primary"
+    >+ Nueva categoría</a></div>{{#if categories.length}}<div
+      class="table-panel"
+    ><table class="data-table"><thead><tr><th>Nombre</th><th>Descripción</th><th
+            >Productos</th><th
+              class="text-right"
+            >Acciones</th></tr></thead><tbody>{{#each categories}}<tr><td
+                class="font-bold"
+              >{{name}}</td><td>{{description}}</td><td>{{formatInteger
+                  productsCount
+                }}</td><td class="text-right"><div class="inline-flex gap-2"><a
+                    class="button-secondary min-h-9 px-3 py-1 text-xs"
+                    href="/commerce/categories/{{_id}}/edit"
+                  >Editar</a><a
+                    class="button-danger min-h-9 px-3 py-1 text-xs"
+                    href="/commerce/categories/{{_id}}/delete"
+                  >Eliminar</a></div></td></tr>{{/each}}</tbody></table></div>{{else}}<div
+      class="empty-state"
+    >Crea tu primera categoría para organizar el menú.</div>{{/if}}</section>
