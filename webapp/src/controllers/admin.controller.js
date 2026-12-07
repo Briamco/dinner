@@ -10,7 +10,7 @@ class AdminController extends BaseController {
     try {
       const metrics = await adminService.getDashboardMetrics();
       return res.render("admin/dashboard", {
-        title: "Panel de Administración · AppCenar",
+        title: "Panel de Administración · Dinner",
         metrics,
       });
     } catch (error) {

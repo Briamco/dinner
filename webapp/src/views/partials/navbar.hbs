@@ -1,36 +1,36 @@
 <nav aria-label="Navegación principal" class="site-nav">
-  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
     <div class="flex items-center justify-between gap-4">
       <a href="/" class="brand-mark">
-        <img src="/images/appcenar.svg" alt="" width="40" height="40" />
-        <span class="text-xl">App<span class="text-coral-500">Cenar</span></span>
+        <img src="/images/dinner.svg" alt="" width="36" height="36" />
+        <span class="brand-wordmark">Dinner</span>
       </a>
       <button
         id="mobile-menu-toggle"
         type="button"
         aria-expanded="false"
         aria-controls="main-navigation"
-         class="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#eadbd6] px-4 py-1.5 text-sm font-bold text-slate-700 hover:bg-coral-50 lg:hidden"
+        class="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#eadbd6] px-4 py-1.5 text-sm font-bold text-ink-950 hover:bg-coral-50 lg:hidden"
       >
         Menú
       </button>
     </div>
-    <ul id="main-navigation" class="hidden flex-col gap-1 lg:flex lg:flex-row lg:flex-wrap lg:items-center">
+    <ul id="main-navigation" class="hidden flex-col gap-1 lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:gap-1.5">
       {{#if currentUser}}
         {{#if (eq currentUser.role "Client")}}
-           <li><a href="/client" class="nav-link" {{#if (eq currentPath "/client")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
-           <li><a href="/client/orders" class="nav-link" {{#if (isNavActive currentPath "/client/orders")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg></span>Mis pedidos</a></li>
-           <li><a href="/client/addresses" class="nav-link" {{#if (isNavActive currentPath "/client/addresses")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2"/></svg></span>Mis direcciones</a></li>
-           <li><a href="/client/favorites" class="nav-link" {{#if (isNavActive currentPath "/client/favorites")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.5C20 14 12 19 12 19S4 14 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5Z"/></svg></span>Mis favoritos</a></li>
+          <li><a href="/client" class="nav-link" {{#if (eq currentPath "/client")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
+          <li><a href="/client/orders" class="nav-link" {{#if (isNavActive currentPath "/client/orders")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg></span>Mis pedidos</a></li>
+          <li><a href="/client/addresses" class="nav-link" {{#if (isNavActive currentPath "/client/addresses")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2"/></svg></span>Mis direcciones</a></li>
+          <li><a href="/client/favorites" class="nav-link" {{#if (isNavActive currentPath "/client/favorites")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.5C20 14 12 19 12 19S4 14 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5Z"/></svg></span>Mis favoritos</a></li>
         {{else if (eq currentUser.role "Commerce")}}
-            <li><a href="/commerce" class="nav-link" {{#if (eq currentPath "/commerce")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
-            <li><a href="/commerce/categories" class="nav-link" {{#if (isNavActive currentPath "/commerce/categories")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 11h14v4H5zM5 17h14v2H5z"/></svg></span>Categorías</a></li>
-            <li><a href="/commerce/products" class="nav-link" {{#if (isNavActive currentPath "/commerce/products")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M8 10v10M16 10v10"/></svg></span>Productos</a></li>
+          <li><a href="/commerce" class="nav-link" {{#if (eq currentPath "/commerce")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
+          <li><a href="/commerce/categories" class="nav-link" {{#if (isNavActive currentPath "/commerce/categories")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 11h14v4H5zM5 17h14v2H5z"/></svg></span>Categorías</a></li>
+          <li><a href="/commerce/products" class="nav-link" {{#if (isNavActive currentPath "/commerce/products")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M8 10v10M16 10v10"/></svg></span>Productos</a></li>
         {{else if (eq currentUser.role "Delivery")}}
-            <li><a href="/delivery" class="nav-link" {{#if (eq currentPath "/delivery")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
-            <li><a href="/delivery/profile" class="nav-link" {{#if (isNavActive currentPath "/delivery/profile")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15h14l-1-5H7l-2 5Zm2 0v3m10-3v3"/><circle cx="7" cy="18" r="1"/><circle cx="17" cy="18" r="1"/></svg></span>Mi perfil</a></li>
+          <li><a href="/delivery" class="nav-link" {{#if (eq currentPath "/delivery")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
+          <li><a href="/delivery/profile" class="nav-link" {{#if (isNavActive currentPath "/delivery/profile")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15h14l-1-5H7l-2 5Zm2 0v3m10-3v3"/><circle cx="7" cy="18" r="1"/><circle cx="17" cy="18" r="1"/></svg></span>Mi perfil</a></li>
         {{else if (eq currentUser.role "Admin")}}
-            <li><a href="/admin" class="nav-link" {{#if (eq currentPath "/admin")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
+          <li><a href="/admin" class="nav-link" {{#if (eq currentPath "/admin")}}aria-current="page"{{/if}}><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></span>Home</a></li>
           <li><a href="/admin/clients" class="nav-link" {{#if (isNavActive currentPath "/admin/clients")}}aria-current="page"{{/if}}>Clientes</a></li>
           <li><a href="/admin/deliveries" class="nav-link" {{#if (isNavActive currentPath "/admin/deliveries")}}aria-current="page"{{/if}}>Deliveries</a></li>
           <li><a href="/admin/commerces" class="nav-link" {{#if (isNavActive currentPath "/admin/commerces")}}aria-current="page"{{/if}}>Comercios</a></li>
@@ -38,21 +38,21 @@
           <li><a href="/admin/commerce-types" class="nav-link" {{#if (isNavActive currentPath "/admin/commerce-types")}}aria-current="page"{{/if}}>Tipos de comercio</a></li>
           <li><a href="/admin/admins" class="nav-link" {{#if (isNavActive currentPath "/admin/admins")}}aria-current="page"{{/if}}>Administradores</a></li>
         {{/if}}
-         <li class="mt-2 flex items-center border-t border-[#f0e3de] pt-2 lg:mt-0 lg:ml-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3">
-         <form method="POST" action="/auth/logout" class="inline">
-             <button type="submit" class="nav-link w-full text-left text-coral-600 lg:w-auto">
-               <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg></span>Cerrar sesión ({{currentUser.userName}})
+        <li class="mt-2 flex items-center gap-1 border-t border-[#f0e3de] pt-2 lg:mt-0 lg:ml-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3">
+          <form method="POST" action="/auth/logout" class="inline">
+            <button type="submit" class="nav-link w-full text-left text-coral-600 lg:w-auto">
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg></span>Cerrar sesión ({{currentUser.userName}})
             </button>
-           </form>
+          </form>
           {{#if (eq currentUser.role "Client")}}<a href="/client/profile" class="nav-icon-button" aria-label="Mi perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/></svg><span>Perfil</span></a>{{/if}}
           {{#if (eq currentUser.role "Commerce")}}<a href="/commerce/profile" class="nav-icon-button" aria-label="Mi perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/></svg><span>Perfil</span></a>{{/if}}
           {{#if (eq currentUser.role "Delivery")}}<a href="/delivery/profile" class="nav-icon-button" aria-label="Mi perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/></svg><span>Perfil</span></a>{{/if}}
         </li>
       {{else}}
         <li><a href="/" class="nav-link" {{#if (isNavActive currentPath "/")}}aria-current="page"{{/if}}>Inicio</a></li>
-        <li><a href="/auth/login" class="nav-link" {{#if (isNavActive currentPath "/auth/login")}}aria-current="page"{{/if}}>Iniciar sesión</a></li>
         <li><a href="/auth/register" class="nav-link" {{#if (isNavActive currentPath "/auth/register")}}aria-current="page"{{/if}}>Registro Cliente/Delivery</a></li>
         <li><a href="/auth/register-commerce" class="nav-link" {{#if (isNavActive currentPath "/auth/register-commerce")}}aria-current="page"{{/if}}>Registro Comercio</a></li>
+        <li class="lg:ml-2"><a href="/auth/login" class="button-primary min-h-10 px-4 py-2 text-sm">Iniciar sesión</a></li>
       {{/if}}
     </ul>
   </div>

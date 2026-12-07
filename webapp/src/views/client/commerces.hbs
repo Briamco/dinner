@@ -18,7 +18,7 @@
     {{#each commerces}}
       <div class="commerce-list-card">
         <a href="/client/{{_id}}/catalog" class="commerce-list-link">
-          <img src="{{logo}}" alt="Logo de {{name}}" data-fallback="/images/appcenar.svg" />
+          <img src="{{logo}}" alt="Logo de {{name}}" data-fallback="/images/dinner.svg" />
           <span><strong>{{name}}</strong><small>{{description}}</small></span>
         </a>
         <form method="POST" action="/client/commerces/{{../type._id}}/favorite/{{_id}}">

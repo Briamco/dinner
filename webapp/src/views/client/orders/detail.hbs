@@ -9,7 +9,7 @@
   <div class="section-card order-detail-head"><img
       src="{{order.commerceId.logo}}"
       alt=""
-      data-fallback="/images/appcenar.svg"
+      data-fallback="/images/dinner.svg"
     /><div><h2>{{order.commerceId.name}}</h2><p>{{formatDateTime
           order.createdAt
         }}</p></div></div>
@@ -18,7 +18,7 @@
     >Productos</div>{{#each order.items}}<div class="detail-item"><img
           src="{{image}}"
           alt=""
-          data-fallback="/images/appcenar.svg"
+          data-fallback="/images/dinner.svg"
         /><span><strong>{{name}}</strong><small>{{quantity}}
             unidad</small></span><strong>{{formatCurrency
             unitPrice

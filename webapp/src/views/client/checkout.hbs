@@ -13,7 +13,7 @@
       {{/each}}
     </div>
     <aside class="order-summary">
-      <div class="summary-commerce"><img src="{{commerce.logo}}" alt="" data-fallback="/images/appcenar.svg" /><strong>{{commerce.name}}</strong></div>
+      <div class="summary-commerce"><img src="{{commerce.logo}}" alt="" data-fallback="/images/dinner.svg" /><strong>{{commerce.name}}</strong></div>
       <div class="summary-lines"><div><span>Subtotal</span><strong>RD$ {{subtotal}}</strong></div><div><span>ITBIS ({{itbisPercentage}}%)</span><strong>RD$ {{itbisAmount}}</strong></div></div>
       <div class="summary-total"><span>Total</span><strong>RD$ {{total}}</strong></div>
       <button type="submit" class="button-primary w-full" {{#unless addresses.length}}disabled{{/unless}}>Pedir ahora</button>

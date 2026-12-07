@@ -23,7 +23,7 @@ function clientId(user) {
 }
 
 function imageUrl(value) {
-  return value || "/images/appcenar.svg";
+  return value || "/images/dinner.svg";
 }
 
 export async function listHomeData() {

@@ -5,7 +5,7 @@ class ClientController extends BaseController {
   home = async (_req, res, next) => {
     try {
       return res.render("client/home", {
-        title: "Explora · AppCenar",
+        title: "Explora · Dinner",
         commerceTypes: await clientService.listHomeData(),
       });
     } catch (error) {
@@ -20,7 +20,7 @@ class ClientController extends BaseController {
         req.query.search || "",
       );
       return res.render("client/commerces", {
-        title: `${data.type.name} · AppCenar`,
+        title: `${data.type.name} · Dinner`,
         ...data,
         search: req.query.search || "",
       });
@@ -45,7 +45,7 @@ class ClientController extends BaseController {
         for (const product of category.products)
           product.inCart = cartIds.has(String(product._id));
       return res.render("client/catalog", {
-        title: `${data.commerce.name} · AppCenar`,
+        title: `${data.commerce.name} · Dinner`,
         ...data,
         cart,
       });
@@ -111,7 +111,7 @@ class ClientController extends BaseController {
         cart,
       );
       return res.render("client/checkout", {
-        title: "Confirmar pedido · AppCenar",
+        title: "Confirmar pedido · Dinner",
         ...data,
         cart,
       });
@@ -145,7 +145,7 @@ class ClientController extends BaseController {
         cart,
       );
       return res.status(400).render("client/checkout", {
-        title: "Confirmar pedido · AppCenar",
+        title: "Confirmar pedido · Dinner",
         ...data,
         cart,
         errors: validationErrors,
@@ -156,7 +156,7 @@ class ClientController extends BaseController {
   profile = async (req, res, next) => {
     try {
       return res.render("client/profile", {
-        title: "Mi perfil · AppCenar",
+        title: "Mi perfil · Dinner",
         profile: await clientService.getProfile(req.session.user),
       });
     } catch (error) {
@@ -175,7 +175,7 @@ class ClientController extends BaseController {
       return res
         .status(400)
         .render("client/profile", {
-          title: "Mi perfil · AppCenar",
+          title: "Mi perfil · Dinner",
           profile: { ...req.body, profileImage: req.session.user.profileImage },
           errors: this.extractValidationErrors(error) || [error.message],
         });
@@ -185,7 +185,7 @@ class ClientController extends BaseController {
   orders = async (req, res, next) => {
     try {
       return res.render("client/orders/index", {
-        title: "Mis pedidos · AppCenar",
+        title: "Mis pedidos · Dinner",
         orders: await clientService.listOrders(req.session.user),
       });
     } catch (error) {
@@ -196,7 +196,7 @@ class ClientController extends BaseController {
   orderDetail = async (req, res, next) => {
     try {
       return res.render("client/orders/detail", {
-        title: "Detalle del pedido · AppCenar",
+        title: "Detalle del pedido · Dinner",
         order: await clientService.getOrder(
           req.session.user,
           req.params.orderId,
@@ -210,7 +210,7 @@ class ClientController extends BaseController {
   addresses = async (req, res, next) => {
     try {
       return res.render("client/addresses/index", {
-        title: "Mis direcciones · AppCenar",
+        title: "Mis direcciones · Dinner",
         addresses: await clientService.listAddresses(req.session.user),
       });
     } catch (error) {
@@ -220,7 +220,7 @@ class ClientController extends BaseController {
 
   newAddress = (_req, res) =>
     res.render("client/addresses/form", {
-      title: "Nueva dirección · AppCenar",
+      title: "Nueva dirección · Dinner",
       formTitle: "Nueva dirección",
       submitLabel: "Crear dirección",
       formAction: "/client/addresses",
@@ -235,7 +235,7 @@ class ClientController extends BaseController {
       return res
         .status(400)
         .render("client/addresses/form", {
-          title: "Nueva dirección · AppCenar",
+          title: "Nueva dirección · Dinner",
           formTitle: "Nueva dirección",
           submitLabel: "Crear dirección",
           formAction: "/client/addresses",
@@ -248,7 +248,7 @@ class ClientController extends BaseController {
   editAddress = async (req, res, next) => {
     try {
       return res.render("client/addresses/form", {
-        title: "Editar dirección · AppCenar",
+        title: "Editar dirección · Dinner",
         formTitle: "Editar dirección",
         submitLabel: "Guardar cambios",
         formAction: `/client/addresses/${req.params.addressId}`,
@@ -265,7 +265,7 @@ class ClientController extends BaseController {
   updateAddress = async (req, res, next) => {
     const renderEditErrors = (errors) =>
       res.status(400).render("client/addresses/form", {
-        title: "Editar dirección · AppCenar",
+        title: "Editar dirección · Dinner",
         formTitle: "Editar dirección",
         submitLabel: "Guardar cambios",
         formAction: `/client/addresses/${req.params.addressId}`,
@@ -296,7 +296,7 @@ class ClientController extends BaseController {
   confirmDeleteAddress = async (req, res, next) => {
     try {
       return res.render("client/addresses/delete", {
-        title: "Eliminar dirección · AppCenar",
+        title: "Eliminar dirección · Dinner",
         address: await clientService.getAddress(
           req.session.user,
           req.params.addressId,
@@ -320,7 +320,7 @@ class ClientController extends BaseController {
   favorites = async (req, res, next) => {
     try {
       return res.render("client/favorites/index", {
-        title: "Mis favoritos · AppCenar",
+        title: "Mis favoritos · Dinner",
         favorites: await clientService.listFavorites(req.session.user),
       });
     } catch (error) {

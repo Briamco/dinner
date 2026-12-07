@@ -39,20 +39,20 @@ export async function sendMail({ to, subject, html, text, replyTo, client }) {
 export async function sendActivationEmail({ to, name, activationUrl }) {
   return sendMail({
     to,
-    subject: "Activa tu cuenta en AppCenar",
+    subject: "Activa tu cuenta en Dinner",
     html: `
       <p>Hola ${name},</p>
-      <p>Gracias por registrarte en AppCenar. Haz clic en el siguiente enlace para activar tu cuenta:</p>
+      <p>Gracias por registrarte en Dinner. Haz clic en el siguiente enlace para activar tu cuenta:</p>
       <p><a href="${activationUrl}">${activationUrl}</a></p>
     `,
-    text: `Hola ${name}, activa tu cuenta en AppCenar visitando: ${activationUrl}`,
+    text: `Hola ${name}, activa tu cuenta en Dinner visitando: ${activationUrl}`,
   });
 }
 
 export async function sendPasswordResetEmail({ to, name, resetUrl }) {
   return sendMail({
     to,
-    subject: "Restablecimiento de contraseña - AppCenar",
+    subject: "Restablecimiento de contraseña - Dinner",
     html: `
       <p>Hola ${name},</p>
       <p>Has solicitado restablecer tu contraseña. Usa el siguiente enlace para continuar:</p>

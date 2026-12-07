@@ -6,7 +6,7 @@
   <div class="order-list">
     {{#each orders}}
       <a href="/commerce/orders/{{_id}}" class="order-card">
-        <img src="{{../commerce.logo}}" alt="Logo de {{../commerce.name}}" data-fallback="/images/appcenar.svg" />
+        <img src="{{../commerce.logo}}" alt="Logo de {{../commerce.name}}" data-fallback="/images/dinner.svg" />
         <div class="order-card-main"><div class="order-meta"><span class="badge {{statusBadgeClass status}}">{{statusLabel status}}</span><span>·</span><span>{{formatDateTime createdAt}}</span></div><strong>{{../commerce.name}}</strong><small>{{items.length}} productos · {{formatCurrency total}}</small></div><span class="order-arrow">›</span>
       </a>
     {{else}}

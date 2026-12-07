@@ -1,38 +1,56 @@
 <section class="client-shell">
-  <div class="page-heading">
-    <div>
-      <a href="/client/commerces/{{commerce.commerceTypeId}}" class="text-link text-sm">&#8592; Volver a comercios</a>
-      <div class="mt-4 flex items-center gap-3">
-        <img src="{{commerce.logo}}" alt="Logo de {{commerce.name}}" class="commerce-logo" data-fallback="/images/appcenar.svg" />
-        <div><h1 class="page-title">{{commerce.name}}</h1><p class="mt-1 text-sm text-slate-600">Selecciona tus productos favoritos.</p></div>
+  <div class="catalog-header-band">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <a href="/client/commerces/{{commerce.commerceTypeId}}" class="text-link text-sm">&#8592; Volver a comercios</a>
+        <div class="mt-4 flex items-center gap-4">
+          <img src="{{commerce.logo}}" alt="Logo de {{commerce.name}}" class="commerce-logo" data-fallback="/images/dinner.svg" />
+          <div>
+            <h1 class="page-title">{{commerce.name}}</h1>
+            <p class="mt-1 text-sm text-slate-600">
+              Horario: {{commerce.openingTime}} - {{commerce.closingTime}} · Selecciona tus productos favoritos.
+            </p>
+          </div>
+        </div>
       </div>
+      <span class="badge badge-success">Abierto para pedidos</span>
     </div>
-    <span class="badge badge-success">Abierto para pedidos</span>
+
+    {{#if categories.length}}
+      <nav class="mt-5 flex flex-wrap gap-2" aria-label="Categorías del menú">
+        {{#each categories}}
+          <a href="#cat-{{_id}}" class="cat-pill">{{name}}</a>
+        {{/each}}
+      </nav>
+    {{/if}}
   </div>
 
   <div class="catalog-layout">
     <div class="catalog-products">
       {{#each categories}}
-        <section class="catalog-category">
+        <section id="cat-{{_id}}" class="catalog-category">
           <h2>{{name}}</h2>
-          <div class="product-grid">
+          <div class="product-row-list">
             {{#each products}}
-              <article class="product-card">
-                <img src="{{image}}" alt="{{name}}" data-fallback="/images/appcenar.svg" />
-                <div class="product-card-body">
+              <article class="product-row-card">
+                <div class="product-row-copy">
                   <h3>{{name}}</h3>
                   <p>{{description}}</p>
-                  <div class="product-card-footer">
+                  <div class="product-row-meta">
                     <strong>RD$ {{price}}</strong>
                     {{#if inCart}}
-                      <span class="badge badge-muted">Agregado</span>
-                    {{else}}
-                      <form method="POST" action="/client/{{../../commerce._id}}/cart/add">
-                        <input type="hidden" name="productId" value="{{_id}}" />
-                        <button type="submit" class="button-primary product-add">Agregar</button>
-                      </form>
+                      <span class="badge badge-success">Agregado ✓</span>
                     {{/if}}
                   </div>
+                </div>
+                <div class="product-row-media">
+                  <img src="{{image}}" alt="{{name}}" data-fallback="/images/dinner.svg" />
+                  {{#unless inCart}}
+                    <form method="POST" action="/client/{{../../commerce._id}}/cart/add">
+                      <input type="hidden" name="productId" value="{{_id}}" />
+                      <button type="submit" class="button-primary product-add">+ Agregar</button>
+                    </form>
+                  {{/unless}}
                 </div>
               </article>
             {{/each}}
@@ -44,17 +62,34 @@
     </div>
 
     <aside class="cart-card">
-      <div class="flex items-center justify-between"><h2>Mi pedido</h2><span class="badge badge-amber">{{cart.items.length}}</span></div>
+      <div class="flex items-center justify-between">
+        <h2>Mi pedido</h2>
+        <span class="badge badge-coral">{{cart.items.length}}</span>
+      </div>
       {{#if cart.items.length}}
         <div class="cart-items">
           {{#each cart.items}}
-            <div class="cart-item"><span>{{name}}</span><strong>RD$ {{unitPrice}}</strong><form method="POST" action="/client/{{../commerce._id}}/cart/remove"><input type="hidden" name="productId" value="{{productId}}" /><button type="submit" aria-label="Eliminar {{name}}">&#215;</button></form></div>
+            <div class="cart-item">
+              <span>{{name}}</span>
+              <strong>RD$ {{unitPrice}}</strong>
+              <form method="POST" action="/client/{{../commerce._id}}/cart/remove">
+                <input type="hidden" name="productId" value="{{productId}}" />
+                <button type="submit" aria-label="Eliminar {{name}}">&#215;</button>
+              </form>
+            </div>
           {{/each}}
         </div>
-        <div class="cart-total"><span>Subtotal</span><strong>RD$ {{cartSubtotal cart.items}}</strong></div>
-        <a href="/client/checkout/{{commerce._id}}" class="button-primary w-full">Continuar</a>
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <strong>RD$ {{cartSubtotal cart.items}}</strong>
+        </div>
+        <a href="/client/checkout/{{commerce._id}}" class="button-primary mt-4 w-full">Continuar</a>
       {{else}}
-        <div class="cart-empty"><span aria-hidden="true">&#128722;</span><strong>Tu pedido está vacío</strong><p>Agrega algo delicioso para comenzar.</p></div>
+        <div class="cart-empty">
+          <span aria-hidden="true">&#128722;</span>
+          <strong>Tu pedido está vacío</strong>
+          <p>Agrega algo delicioso para comenzar.</p>
+        </div>
       {{/if}}
     </aside>
   </div>

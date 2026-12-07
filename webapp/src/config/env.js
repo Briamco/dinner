@@ -66,7 +66,7 @@ export const mailConfig = {
   domain: process.env.MAIL_DOMAIN?.trim() || "eventia.com.do",
   apiKey: process.env.RESEND_API_KEY?.trim() || "",
   from:
-    process.env.MAIL_FROM?.trim() || "AppCenar <no-reply@eventia.com.do>",
+    process.env.MAIL_FROM?.trim() || "Dinner <no-reply@eventia.com.do>",
   mode: (process.env.MAIL_MODE || "").trim().toLowerCase(),
 };
 

@@ -58,7 +58,7 @@ test("GET / renderiza el layout HBS base y existe style.css compilado", async ()
 
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") || "", /text\/html/);
-  assert.match(html, /App<span[^>]*>Cenar<\/span>/);
+  assert.match(html, /class="brand-mark"[\s\S]*>Dinner<\/span>/);
   assert.match(html, /\/css\/style\.css/);
   assert.match(html, /<footer/);
 });

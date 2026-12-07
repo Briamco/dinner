@@ -1,91 +1,171 @@
 <div class="public-home">
   <section class="home-hero">
-    <div class="home-hero-copy">
-      <span class="home-eyebrow"><span class="home-eyebrow-dot"></span> Comida local, sin complicaciones</span>
-      <h1>Lo que se te antoja, <em>llega.</em></h1>
-      <p class="home-hero-lead">Descubre restaurantes, tiendas y sabores cerca de ti. Pide en minutos y disfruta donde estés.</p>
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <span class="home-badge">Entrega rápida · Comercios locales</span>
+        <h1>Pide de tus lugares favoritos sin perder tiempo.</h1>
+        <p class="home-hero-lead">
+          Restaurantes locales, precios transparentes y envío directo a tu dirección en minutos.
+        </p>
 
-      <div class="home-hero-links">
-        <span><span class="home-check">✓</span> Entrega rápida</span>
-        <span><span class="home-check">✓</span> Comercios locales</span>
-        <span><span class="home-check">✓</span> Pide fácil</span>
-      </div>
-    </div>
+        <form method="GET" action="/#comercios" class="home-search-bar" role="search">
+          {{#if activeType}}
+            <input type="hidden" name="type" value="{{activeType.id}}" />
+          {{/if}}
+          <label for="home-search-input" class="sr-only">Buscar comercios o categorías</label>
+          <input
+            id="home-search-input"
+            name="q"
+            type="search"
+            value="{{search}}"
+            placeholder="Busca un comercio, categoría o plato..."
+          />
+          <button type="submit" class="button-primary shrink-0">Explorar ahora</button>
+        </form>
 
-    <div class="home-hero-art" aria-label="Plato de comida preparado">
-      <div class="home-art-glow"></div>
-      <div class="home-art-card home-art-card-back">
-        <span>TOP</span>
-        <strong>Sabores<br />favoritos</strong>
+        <div class="home-trust-row">
+          {{#if stats.commercesCount}}
+            <span>• {{formatInteger stats.commercesCount}} comercios activos</span>
+            <span>• {{formatInteger stats.commerceTypesCount}} categorías</span>
+            <span>• {{formatInteger stats.productsCount}} platos disponibles</span>
+          {{else}}
+            <span>• Sin cargos ocultos</span>
+            <span>• Comercios verificados</span>
+            <span>• Entrega local</span>
+          {{/if}}
+        </div>
       </div>
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Bowl de comida fresca" />
-      <div class="home-delivery-badge"><span>⌁</span><strong>Entrega<br />rápida</strong></div>
-      <div class="home-art-card home-art-card-front"><span>★</span> 4.9 favoritos</div>
+
+      <div class="home-hero-media">
+        {{#if (gte heroImages.length 3)}}
+          <div class="home-mosaic">
+            <div class="home-mosaic-primary">
+              <img src="{{heroPrimaryImage.src}}" alt="{{heroPrimaryImage.alt}}" data-fallback="/images/dinner.svg" />
+            </div>
+            <div class="home-mosaic-stack">
+              {{#each heroSecondaryImages}}
+                <div class="home-mosaic-tile">
+                  <img src="{{src}}" alt="{{alt}}" data-fallback="/images/dinner.svg" />
+                </div>
+              {{/each}}
+            </div>
+          </div>
+        {{else if heroPrimaryImage}}
+          <div class="home-mosaic-single">
+            <img src="{{heroPrimaryImage.src}}" alt="{{heroPrimaryImage.alt}}" data-fallback="/images/dinner.svg" />
+          </div>
+        {{else}}
+          <div class="home-mosaic-empty">
+            <img src="/images/dinner.svg" alt="Dinner" width="64" height="64" />
+            <strong>Comercios locales en Dinner</strong>
+            <p>Explora restaurantes de tu zona o registra tu negocio para empezar a recibir pedidos.</p>
+            <a href="/auth/register-commerce" class="button-secondary mt-2">Registrar mi comercio</a>
+          </div>
+        {{/if}}
+      </div>
     </div>
   </section>
 
-  <section class="home-section home-categories-section" aria-labelledby="categories-title">
-    <div class="home-section-heading">
+  <section class="home-section bg-white" aria-labelledby="categories-title">
+    <div class="home-section-inner">
+      <div class="home-section-heading">
+        <div>
+          <span class="home-section-kicker">Explora por categoría</span>
+          <h2 id="categories-title">¿Qué se te antoja?</h2>
+        </div>
+        {{#if activeType}}
+          <a href="/#comercios" class="home-see-all">Ver todas →</a>
+        {{else}}
+          <a href="/auth/login" class="home-see-all">Ir a pedir →</a>
+        {{/if}}
+      </div>
+
+      {{#if commerceTypes.length}}
+        <div class="home-category-grid">
+          {{#each commerceTypes}}
+            <a
+              href="/?type={{id}}{{#if ../search}}&amp;q={{../search}}{{/if}}#comercios"
+              class="home-category-card {{#if isSelected}}is-selected{{/if}}"
+            >
+              <div class="home-category-thumb">
+                <img src="{{icon}}" alt="{{name}}" data-fallback="/images/dinner.svg" />
+              </div>
+              <strong>{{name}}</strong>
+              <small>{{formatInteger commerceCount}} comercios</small>
+            </a>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="empty-state">Aún no hay categorías registradas en la plataforma.</div>
+      {{/if}}
+    </div>
+  </section>
+
+  <section id="comercios" class="home-section border-t border-[#f0e3de] bg-[#fffaf8]" aria-labelledby="commerces-title">
+    <div class="home-section-inner">
+      <div class="home-section-heading">
+        <div>
+          <span class="home-section-kicker">Comercios reales en Dinner</span>
+          <h2 id="commerces-title">
+            {{#if activeType}}
+              Comercios de {{activeType.name}}
+            {{else}}
+              Comercios disponibles
+            {{/if}}
+          </h2>
+        </div>
+        {{#if hasFilters}}
+          <a href="/#comercios" class="home-see-all">Limpiar filtros →</a>
+        {{else}}
+          <a href="/auth/login" class="home-see-all">Iniciar sesión para pedir →</a>
+        {{/if}}
+      </div>
+
+      {{#if commerces.length}}
+        <div class="home-commerce-grid">
+          {{#each commerces}}
+            <a href="/auth/login" class="home-commerce-card">
+              <div class="home-commerce-image">
+                <img src="{{logo}}" alt="{{name}}" data-fallback="/images/dinner.svg" />
+                <span class="home-commerce-tag">{{commerceTypeName}}</span>
+              </div>
+              <div class="home-commerce-body">
+                <div class="home-commerce-head">
+                  <h3>{{name}}</h3>
+                  <span class="home-hours-pill">{{openingTime}} - {{closingTime}}</span>
+                </div>
+                <p class="home-commerce-desc">{{fallbackText description "Explora su catálogo disponible en Dinner."}}</p>
+                <div class="home-commerce-meta">
+                  {{#if productCount}}
+                    <span>{{formatInteger productCount}} productos</span>
+                    <span>·</span>
+                    <span>Desde {{formatCurrency minPrice}}</span>
+                  {{else}}
+                    <span>Catálogo en preparación</span>
+                  {{/if}}
+                </div>
+              </div>
+            </a>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="empty-state">
+          <p class="font-bold text-ink-950">No hay comercios disponibles para tu búsqueda.</p>
+          {{#if hasFilters}}
+            <a href="/#comercios" class="button-secondary mt-4">Ver todos los comercios</a>
+          {{/if}}
+        </div>
+      {{/if}}
+    </div>
+  </section>
+
+  <section class="home-merchant-band" aria-label="Registro para comercios">
+    <div class="home-merchant-inner">
       <div>
-        <span class="home-section-kicker">Explora por categoría</span>
-        <h2 id="categories-title">¿Qué se te antoja?</h2>
+        <h2>¿Tienes un restaurante o tienda?</h2>
+        <p>Conecta tu cocina con Dinner y administra tus pedidos con claridad.</p>
       </div>
-      <a href="/auth/login" class="home-see-all">Ver todo <span aria-hidden="true">→</span></a>
+      <a href="/auth/register-commerce" class="home-merchant-cta">Registrar mi comercio →</a>
     </div>
-    <div class="home-category-grid">
-      <a href="/auth/login" class="home-category home-category-orange">
-        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=360&q=80" alt="Pizza" />
-        <span>Pizza</span><small>Desde $250</small>
-      </a>
-      <a href="/auth/login" class="home-category home-category-yellow">
-        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=360&q=80" alt="Hamburguesas" />
-        <span>Hamburguesas</span><small>Las más pedidas</small>
-      </a>
-      <a href="/auth/login" class="home-category home-category-green">
-        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=360&q=80" alt="Comida saludable" />
-        <span>Saludable</span><small>Fresco y ligero</small>
-      </a>
-      <a href="/auth/login" class="home-category home-category-pink">
-        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=360&q=80" alt="Postres" />
-        <span>Postres</span><small>Un dulce final</small>
-      </a>
-      <a href="/auth/login" class="home-category home-category-blue">
-        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=360&q=80" alt="Cocina local" />
-        <span>Cocina local</span><small>Sabor de aquí</small>
-      </a>
-    </div>
-  </section>
-
-  <section class="home-section home-featured-section" aria-labelledby="featured-title">
-    <div class="home-section-heading">
-      <div>
-        <span class="home-section-kicker">Cerca de ti</span>
-        <h2 id="featured-title">Favoritos de la comunidad</h2>
-      </div>
-      <a href="/auth/login" class="home-see-all">Ver comercios <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="home-restaurant-grid">
-      <a href="/auth/login" class="home-restaurant-card">
-        <div class="home-restaurant-image"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=720&q=85" alt="Pizza artesanal" /><span class="home-offer-tag">-20%</span><span class="home-heart" aria-label="Favorito">♡</span></div>
-        <div class="home-restaurant-body"><div><h3>La Esquina Pizza</h3><p>Pizza · Italiana</p></div><span class="home-rating">★ 4.8</span></div>
-        <div class="home-restaurant-meta"><span>30-40 min</span><span>·</span><span>Entrega desde $50</span></div>
-      </a>
-      <a href="/auth/login" class="home-restaurant-card">
-        <div class="home-restaurant-image"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=720&q=85" alt="Hamburguesa con papas" /><span class="home-offer-tag home-offer-green">Top</span><span class="home-heart" aria-label="Favorito">♡</span></div>
-        <div class="home-restaurant-body"><div><h3>Brasa Burger</h3><p>Hamburguesas · Grill</p></div><span class="home-rating">★ 4.9</span></div>
-        <div class="home-restaurant-meta"><span>20-30 min</span><span>·</span><span>Entrega gratis</span></div>
-      </a>
-      <a href="/auth/login" class="home-restaurant-card">
-        <div class="home-restaurant-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=720&q=85" alt="Bowl saludable" /><span class="home-offer-tag home-offer-purple">Nuevo</span><span class="home-heart" aria-label="Favorito">♡</span></div>
-        <div class="home-restaurant-body"><div><h3>Verde y Fresco</h3><p>Saludable · Bowls</p></div><span class="home-rating">★ 4.7</span></div>
-        <div class="home-restaurant-meta"><span>25-35 min</span><span>·</span><span>Entrega desde $40</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="home-business-cta">
-    <div class="home-business-icon">✦</div>
-    <div><span class="home-section-kicker">Haz crecer tu negocio</span><h2>¿Tienes un restaurante?</h2><p>Llega a más clientes y recibe pedidos sin complicaciones.</p></div>
-    <a href="/auth/register-commerce" class="button-primary home-business-button">Registrar mi comercio <span aria-hidden="true">→</span></a>
   </section>
 </div>

@@ -2,7 +2,7 @@
   <div class="page-heading"><div><a href="/client" class="text-link text-sm">&#8592; Volver al inicio</a><h1 class="page-title mt-3">Mi perfil</h1><p class="mt-2 text-sm text-slate-600">Mantén tus datos actualizados para recibir tus pedidos.</p></div></div>
   {{> form_errors}}
   <form method="POST" action="/client/profile" enctype="multipart/form-data" class="form-panel">
-    <div class="profile-avatar"><img src="{{profile.profileImage}}" alt="" data-fallback="/images/appcenar.svg" /></div>
+    <div class="profile-avatar"><img src="{{profile.profileImage}}" alt="" data-fallback="/images/dinner.svg" /></div>
     <div class="form-grid">
       <div><label class="field-label" for="firstName">Nombre</label><input class="field" id="firstName" name="firstName" value="{{profile.firstName}}" required /></div>
       <div><label class="field-label" for="lastName">Apellido</label><input class="field" id="lastName" name="lastName" value="{{profile.lastName}}" required /></div>

@@ -5,7 +5,7 @@ class DeliveryController extends BaseController {
   home = async (req, res, next) => {
     try {
       return res.render("delivery/home", {
-        title: "Mis entregas · AppCenar",
+        title: "Mis entregas · Dinner",
         orders: await deliveryService.listOrders(req.session.user),
       });
     } catch (error) {
@@ -16,7 +16,7 @@ class DeliveryController extends BaseController {
   orderDetail = async (req, res, next) => {
     try {
       return res.render("delivery/order-detail", {
-        title: "Detalle de entrega · AppCenar",
+        title: "Detalle de entrega · Dinner",
         order: await deliveryService.getOrder(
           req.session.user,
           req.params.orderId,
@@ -44,7 +44,7 @@ class DeliveryController extends BaseController {
   profile = async (req, res, next) => {
     try {
       return res.render("delivery/profile", {
-        title: "Mi perfil · AppCenar",
+        title: "Mi perfil · Dinner",
         profile: await deliveryService.getProfile(req.session.user),
       });
     } catch (error) {
@@ -55,7 +55,7 @@ class DeliveryController extends BaseController {
   updateProfile = async (req, res, next) => {
     const renderProfileErrors = (errors) =>
       res.status(400).render("delivery/profile", {
-        title: "Mi perfil · AppCenar",
+        title: "Mi perfil · Dinner",
         profile: { ...req.body },
         errors,
       });

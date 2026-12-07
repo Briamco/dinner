@@ -5,7 +5,7 @@ class CommerceController extends BaseController {
   home = async (req, res, next) => {
     try {
       return res.render("commerce/home", {
-        title: "Pedidos · AppCenar",
+        title: "Pedidos · Dinner",
         commerce: await commerceService.getCommerce(req.session.user),
         orders: await commerceService.listOrders(req.session.user),
       });
@@ -17,7 +17,7 @@ class CommerceController extends BaseController {
   orderDetail = async (req, res, next) => {
     try {
       return res.render("commerce/order-detail", {
-        title: "Detalle del pedido · AppCenar",
+        title: "Detalle del pedido · Dinner",
         order: await commerceService.getOrder(
           req.session.user,
           req.params.orderId,
@@ -47,7 +47,7 @@ class CommerceController extends BaseController {
   profile = async (req, res, next) => {
     try {
       return res.render("commerce/profile", {
-        title: "Perfil del comercio · AppCenar",
+        title: "Perfil del comercio · Dinner",
         profile: await commerceService.getProfile(req.session.user),
       });
     } catch (error) {
@@ -58,7 +58,7 @@ class CommerceController extends BaseController {
   updateProfile = async (req, res, next) => {
     const renderProfileErrors = (errors) =>
       res.status(400).render("commerce/profile", {
-        title: "Perfil del comercio · AppCenar",
+        title: "Perfil del comercio · Dinner",
         profile: req.body,
         errors,
       });
@@ -80,7 +80,7 @@ class CommerceController extends BaseController {
   categories = async (req, res, next) => {
     try {
       return res.render("commerce/categories", {
-        title: "Categorías · AppCenar",
+        title: "Categorías · Dinner",
         categories: await commerceService.listCategories(req.session.user),
       });
     } catch (error) {
@@ -97,7 +97,7 @@ class CommerceController extends BaseController {
           )
         : {};
       return res.render("commerce/category-form", {
-        title: "Categoría · AppCenar",
+        title: "Categoría · Dinner",
         category,
         isEdit: Boolean(req.params.categoryId),
         formAction: req.params.categoryId
@@ -112,7 +112,7 @@ class CommerceController extends BaseController {
   saveCategory = async (req, res, next) => {
     const renderCategoryErrors = (errors) =>
       res.status(400).render("commerce/category-form", {
-        title: "Categoría · AppCenar",
+        title: "Categoría · Dinner",
         category: { ...req.body },
         isEdit: Boolean(req.params.categoryId),
         formAction: req.params.categoryId
@@ -156,7 +156,7 @@ class CommerceController extends BaseController {
   confirmDeleteCategory = async (req, res, next) => {
     try {
       return res.render("commerce/delete-confirm", {
-        title: "Eliminar categoría · AppCenar",
+        title: "Eliminar categoría · Dinner",
         entity: "categoría",
         item: await commerceService.getCategory(
           req.session.user,
@@ -173,7 +173,7 @@ class CommerceController extends BaseController {
   products = async (req, res, next) => {
     try {
       return res.render("commerce/products", {
-        title: "Productos · AppCenar",
+        title: "Productos · Dinner",
         products: await commerceService.listProducts(req.session.user),
       });
     } catch (error) {
@@ -193,7 +193,7 @@ class CommerceController extends BaseController {
         product.categoryId = String(product.categoryId._id || product.categoryId);
       }
       return res.render("commerce/product-form", {
-        title: "Producto · AppCenar",
+        title: "Producto · Dinner",
         product,
         categories: await commerceService.listCategories(req.session.user),
         isEdit: Boolean(req.params.productId),
@@ -221,7 +221,7 @@ class CommerceController extends BaseController {
         }
       }
       return res.status(400).render("commerce/product-form", {
-        title: "Producto · AppCenar",
+        title: "Producto · Dinner",
         product: {
           ...req.body,
           categoryId: String(req.body.categoryId || ""),
@@ -272,7 +272,7 @@ class CommerceController extends BaseController {
   confirmDeleteProduct = async (req, res, next) => {
     try {
       return res.render("commerce/delete-confirm", {
-        title: "Eliminar producto · AppCenar",
+        title: "Eliminar producto · Dinner",
         entity: "producto",
         item: await commerceService.getProduct(
           req.session.user,

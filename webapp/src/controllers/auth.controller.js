@@ -15,7 +15,7 @@ const REGISTER_ROLES = [
 class AuthController extends BaseController {
   showLogin = (_req, res) => {
     return res.render("auth/login", {
-      title: "Iniciar sesión · AppCenar",
+      title: "Iniciar sesión · Dinner",
     });
   };
 
@@ -25,7 +25,7 @@ class AuthController extends BaseController {
 
       if (req.validationErrors?.length > 0) {
         return res.status(400).render("auth/login", {
-          title: "Iniciar sesión · AppCenar",
+          title: "Iniciar sesión · Dinner",
           errors: req.validationErrors,
           old: { identifier },
         });
@@ -38,7 +38,7 @@ class AuthController extends BaseController {
 
       if (!result.ok) {
         return res.status(401).render("auth/login", {
-          title: "Iniciar sesión · AppCenar",
+          title: "Iniciar sesión · Dinner",
           errors: [result.error],
           old: { identifier },
         });
@@ -56,7 +56,7 @@ class AuthController extends BaseController {
 
   showRegister = (_req, res) => {
     return res.render("auth/register", {
-      title: "Registro Cliente / Delivery · AppCenar",
+      title: "Registro Cliente / Delivery · Dinner",
       roleOptions: buildSelectOptions(REGISTER_ROLES, ""),
     });
   };
@@ -73,7 +73,7 @@ class AuthController extends BaseController {
 
     const renderWithErrors = (errors, status = 400) =>
       res.status(status).render("auth/register", {
-        title: "Registro Cliente / Delivery · AppCenar",
+        title: "Registro Cliente / Delivery · Dinner",
         errors,
         old,
         roleOptions: buildSelectOptions(REGISTER_ROLES, old.role),
@@ -126,7 +126,7 @@ class AuthController extends BaseController {
       );
 
       return res.render("auth/register-commerce", {
-        title: "Registro de Comercio · AppCenar",
+        title: "Registro de Comercio · Dinner",
         commerceTypeOptions,
       });
     } catch (error) {
@@ -155,7 +155,7 @@ class AuthController extends BaseController {
       );
 
       return res.status(status).render("auth/register-commerce", {
-        title: "Registro de Comercio · AppCenar",
+        title: "Registro de Comercio · Dinner",
         errors,
         old,
         commerceTypeOptions,
@@ -204,7 +204,7 @@ class AuthController extends BaseController {
     try {
       const result = await authService.activateAccountByToken(req.params.token);
       return res.status(result.ok ? 200 : 400).render("auth/activate", {
-        title: "Activación de cuenta · AppCenar",
+        title: "Activación de cuenta · Dinner",
         success: result.ok,
         statusMessage: result.ok
           ? "Tu cuenta ha sido activada correctamente. Ya puedes iniciar sesión."
@@ -217,7 +217,7 @@ class AuthController extends BaseController {
 
   showForgotPassword = (_req, res) => {
     return res.render("auth/forgot-password", {
-      title: "Restablecer contraseña · AppCenar",
+      title: "Restablecer contraseña · Dinner",
     });
   };
 
@@ -227,7 +227,7 @@ class AuthController extends BaseController {
 
       if (req.validationErrors?.length > 0) {
         return res.status(400).render("auth/forgot-password", {
-          title: "Restablecer contraseña · AppCenar",
+          title: "Restablecer contraseña · Dinner",
           errors: req.validationErrors,
           old: { identifier },
         });
@@ -251,7 +251,7 @@ class AuthController extends BaseController {
 
       if (!user) {
         return res.status(400).render("auth/reset-password", {
-          title: "Nueva contraseña · AppCenar",
+          title: "Nueva contraseña · Dinner",
           invalidToken: true,
           tokenError:
             "El enlace de restablecimiento es inválido o ha expirado.",
@@ -259,7 +259,7 @@ class AuthController extends BaseController {
       }
 
       return res.render("auth/reset-password", {
-        title: "Nueva contraseña · AppCenar",
+        title: "Nueva contraseña · Dinner",
         token: req.params.token,
       });
     } catch (error) {
@@ -271,7 +271,7 @@ class AuthController extends BaseController {
     try {
       if (req.validationErrors?.length > 0) {
         return res.status(400).render("auth/reset-password", {
-          title: "Nueva contraseña · AppCenar",
+          title: "Nueva contraseña · Dinner",
           token: req.params.token,
           errors: req.validationErrors,
         });
@@ -284,7 +284,7 @@ class AuthController extends BaseController {
 
       if (!result.ok) {
         return res.status(400).render("auth/reset-password", {
-          title: "Nueva contraseña · AppCenar",
+          title: "Nueva contraseña · Dinner",
           invalidToken: true,
           tokenError: result.error,
         });
