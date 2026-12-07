@@ -6,7 +6,9 @@ import app from "./src/app.js";
 
 try {
   await connectDatabase();
-  await seedDatabase();
+  const includeDemo =
+    (process.env.SEED_DEMO_DATA || "true").trim().toLowerCase() !== "false";
+  await seedDatabase({ includeDemo });
   app.listen(port, () => {
     console.log(`AppCenar [${env}] disponible en http://localhost:${port}`);
   });
