@@ -1,0 +1,19 @@
+<section class="client-shell narrow-content">
+  <div class="page-heading"><div><h1 class="page-title">Mis direcciones</h1><p
+        class="mt-2 text-sm text-slate-600"
+      >Guarda tus destinos habituales para pedir más rápido.</p></div><a
+      href="/client/addresses/new"
+      class="button-primary"
+    >+ Nueva dirección</a></div>
+  <div class="address-list">{{#each addresses}}<div class="address-card"><div
+          class="address-icon"
+        >&#9678;</div><div class="address-copy"><strong>{{label}}</strong><span
+          >{{description}}</span></div><div class="address-actions"><a
+            href="/client/addresses/{{_id}}/edit"
+            class="button-secondary"
+          >Editar</a><a
+            href="/client/addresses/{{_id}}/delete"
+            class="button-danger"
+          >Eliminar</a></div></div>{{else}}<div class="empty-state">No tienes
+        direcciones guardadas. Crea una para usarla al finalizar tu pedido.</div>{{/each}}</div>
+</section>

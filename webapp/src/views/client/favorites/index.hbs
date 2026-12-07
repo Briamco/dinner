@@ -1,0 +1,24 @@
+<section class="client-shell narrow-content"><div class="page-heading"><div><h1
+        class="page-title"
+      >Mis favoritos</h1><p class="mt-2 text-sm text-slate-600">Tus comercios
+        guardados para volver cuando quieras.</p></div><span
+      class="badge badge-danger"
+    >{{favorites.length}} guardados</span></div><div
+    class="favorite-list"
+  >{{#each favorites}}{{#if commerceId}}<div class="favorite-card"><a
+            href="/client/{{commerceId._id}}/catalog"
+            class="favorite-link"
+          ><img
+              src="{{commerceId.logo}}"
+              alt="Logo de {{commerceId.name}}"
+              data-fallback="/images/appcenar.svg"
+            /><span><strong>{{commerceId.name}}</strong><small
+              >{{commerceId.description}}</small></span></a><form
+            method="POST"
+            action="/client/favorites/{{commerceId._id}}/remove"
+          ><button
+              class="button-danger"
+              type="submit"
+            >Remover</button></form></div>{{/if}}{{else}}<div
+        class="empty-state"
+      >Aún no tienes comercios favoritos.</div>{{/each}}</div></section>

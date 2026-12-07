@@ -1,0 +1,9 @@
+<section class="narrow-content">
+  <div class="page-heading"><div><span class="home-section-kicker">Gestión de pedido</span><h1 class="page-title">Detalle del pedido</h1></div><a href="/commerce" class="button-secondary">Volver a pedidos</a></div>
+  <div class="section-card">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-5"><div><p class="detail-label">{{order.commerceId.name}}</p><h2 class="mt-1 text-xl font-black">Pedido #{{order._id}}</h2><p class="mt-1 text-sm text-slate-500">{{formatDateTime order.createdAt}}</p></div><span class="badge {{statusBadgeClass order.status}}">{{statusLabel order.status}}</span></div>
+    <div class="mt-5 space-y-1">{{#each order.items}}<div class="detail-item"><img src="{{image}}" alt="{{name}}" data-fallback="/images/appcenar.svg" /><span><strong>{{name}}</strong><small>{{quantity}} × {{formatCurrency unitPrice}}</small></span><strong>{{formatCurrency lineTotal}}</strong></div>{{/each}}</div>
+    <div class="detail-total"><span>Total</span><span>{{formatCurrency order.total}}</span></div>
+    {{#if (eq order.status "Pending")}}<form method="POST" action="/commerce/orders/{{order._id}}/assign-delivery" class="mt-6"><button class="button-primary w-full" type="submit">Asignar delivery</button></form>{{/if}}
+  </div>
+</section>

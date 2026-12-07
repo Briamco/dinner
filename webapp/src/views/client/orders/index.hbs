@@ -1,0 +1,24 @@
+<section class="client-shell">
+  <div class="page-heading"><div><h1 class="page-title">Mis pedidos</h1><p
+        class="mt-2 text-sm text-slate-600"
+      >Consulta el estado y el detalle de tus pedidos.</p></div><span
+      class="badge badge-info"
+    >{{orders.length}} pedidos</span></div>
+  <div class="order-list">
+    {{#each orders}}
+      <a href="/client/orders/{{_id}}" class="order-card"><img
+          src="{{commerceId.logo}}"
+          alt="Logo de {{commerceId.name}}"
+          data-fallback="/images/appcenar.svg"
+        /><div class="order-card-main"><div class="order-meta"><span
+              class="badge {{statusBadgeClass status}}"
+            >{{statusLabel status}}</span><span>{{formatDateTime
+                createdAt
+              }}</span></div><strong>{{commerceId.name}}</strong><small
+          >{{formatCurrency total}}
+            ·
+            {{items.length}}
+            productos</small></div><span class="order-arrow">&#8250;</span></a>
+    {{else}}<div class="empty-state">Todavía no has realizado pedidos.</div>{{/each}}
+  </div>
+</section>
